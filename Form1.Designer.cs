@@ -54,9 +54,10 @@
             mStrp_ana = new MenuStrip();
             yeniToolStripMenuItem = new ToolStripMenuItem();
             tumTabloSorToolStripMenuItem = new ToolStripMenuItem();
-            ayarlanmisSeriSorToolStripMenuItem = new ToolStripMenuItem();
             dahilEt100SoruToolStripMenuItem = new ToolStripMenuItem();
             sıfır0DahilEtme81SoruToolStripMenuItem = new ToolStripMenuItem();
+            ayarlanmisSeriSorToolStripMenuItem = new ToolStripMenuItem();
+            label_dogru_yanlis = new Label();
             pnl_ana.SuspendLayout();
             grpbx_yanlislar.SuspendLayout();
             pnl_tuslar.SuspendLayout();
@@ -66,6 +67,7 @@
             // 
             // pnl_ana
             // 
+            pnl_ana.Controls.Add(label_dogru_yanlis);
             pnl_ana.Controls.Add(grpbx_yanlislar);
             pnl_ana.Controls.Add(pnl_tuslar);
             pnl_ana.Controls.Add(btn_kontrol);
@@ -124,6 +126,7 @@
             btn_sil_tum.TabIndex = 0;
             btn_sil_tum.Text = "C";
             btn_sil_tum.UseVisualStyleBackColor = true;
+            btn_sil_tum.Click += btn_sil_tum_Click;
             // 
             // btn_sil_son
             // 
@@ -134,6 +137,7 @@
             btn_sil_son.TabIndex = 0;
             btn_sil_son.Text = "<";
             btn_sil_son.UseVisualStyleBackColor = true;
+            btn_sil_son.Click += btn_sil_son_Click;
             // 
             // btn_9
             // 
@@ -244,6 +248,7 @@
             btn_kontrol.TabIndex = 3;
             btn_kontrol.Text = "Kontrol Et";
             btn_kontrol.UseVisualStyleBackColor = true;
+            btn_kontrol.Click += btn_kontrol_Click;
             // 
             // pnl_soru_alani
             // 
@@ -330,14 +335,8 @@
             // 
             tumTabloSorToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { dahilEt100SoruToolStripMenuItem, sıfır0DahilEtme81SoruToolStripMenuItem });
             tumTabloSorToolStripMenuItem.Name = "tumTabloSorToolStripMenuItem";
-            tumTabloSorToolStripMenuItem.Size = new Size(224, 26);
+            tumTabloSorToolStripMenuItem.Size = new Size(220, 26);
             tumTabloSorToolStripMenuItem.Text = "Tüm Tablo Seri Sor ";
-            // 
-            // ayarlanmisSeriSorToolStripMenuItem
-            // 
-            ayarlanmisSeriSorToolStripMenuItem.Name = "ayarlanmisSeriSorToolStripMenuItem";
-            ayarlanmisSeriSorToolStripMenuItem.Size = new Size(224, 26);
-            ayarlanmisSeriSorToolStripMenuItem.Text = "Ayarlanmış Seri Sor";
             // 
             // dahilEt100SoruToolStripMenuItem
             // 
@@ -351,6 +350,23 @@
             sıfır0DahilEtme81SoruToolStripMenuItem.Size = new Size(279, 26);
             sıfır0DahilEtme81SoruToolStripMenuItem.Text = "Sıfır (0) dahil etme (81 Soru)";
             // 
+            // ayarlanmisSeriSorToolStripMenuItem
+            // 
+            ayarlanmisSeriSorToolStripMenuItem.Name = "ayarlanmisSeriSorToolStripMenuItem";
+            ayarlanmisSeriSorToolStripMenuItem.Size = new Size(220, 26);
+            ayarlanmisSeriSorToolStripMenuItem.Text = "Ayarlanmış Seri Sor";
+            // 
+            // label_dogru_yanlis
+            // 
+            label_dogru_yanlis.AutoSize = true;
+            label_dogru_yanlis.Font = new Font("Verdana", 18F, FontStyle.Bold, GraphicsUnit.Point);
+            label_dogru_yanlis.Location = new Point(127, 267);
+            label_dogru_yanlis.Name = "label_dogru_yanlis";
+            label_dogru_yanlis.Size = new Size(137, 36);
+            label_dogru_yanlis.TabIndex = 6;
+            label_dogru_yanlis.Text = "DOĞRU";
+            label_dogru_yanlis.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -362,6 +378,7 @@
             Name = "Form1";
             Text = "Çarpma İşlemi Sorucu";
             pnl_ana.ResumeLayout(false);
+            pnl_ana.PerformLayout();
             grpbx_yanlislar.ResumeLayout(false);
             pnl_tuslar.ResumeLayout(false);
             pnl_soru_alani.ResumeLayout(false);
@@ -403,5 +420,6 @@
         private ToolStripMenuItem dahilEt100SoruToolStripMenuItem;
         private ToolStripMenuItem sıfır0DahilEtme81SoruToolStripMenuItem;
         private ToolStripMenuItem ayarlanmisSeriSorToolStripMenuItem;
+        private Label label_dogru_yanlis;
     }
 }
