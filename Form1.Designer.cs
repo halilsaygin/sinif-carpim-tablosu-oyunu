@@ -29,6 +29,17 @@
         private void InitializeComponent()
         {
             pnl_ana = new Panel();
+            panel1 = new Panel();
+            label_yanlis_sayisi = new Label();
+            label_dogru_sayisi = new Label();
+            label_yazi_yanlis_sayisi = new Label();
+            label_yazi_dogru_sayisi = new Label();
+            pnl_soru_sayilari = new Panel();
+            label_cevaplanan_sayisi = new Label();
+            label_toplam_soru_sayisi = new Label();
+            label_yazi_soru_sayisi = new Label();
+            label_yazi_cevaplanan = new Label();
+            label_dogru_yanlis = new Label();
             grpbx_yanlislar = new GroupBox();
             list_yanlislar = new ListView();
             pnl_tuslar = new Panel();
@@ -57,8 +68,9 @@
             dahilEt100SoruToolStripMenuItem = new ToolStripMenuItem();
             sıfır0DahilEtme81SoruToolStripMenuItem = new ToolStripMenuItem();
             ayarlanmisSeriSorToolStripMenuItem = new ToolStripMenuItem();
-            label_dogru_yanlis = new Label();
             pnl_ana.SuspendLayout();
+            panel1.SuspendLayout();
+            pnl_soru_sayilari.SuspendLayout();
             grpbx_yanlislar.SuspendLayout();
             pnl_tuslar.SuspendLayout();
             pnl_soru_alani.SuspendLayout();
@@ -67,6 +79,8 @@
             // 
             // pnl_ana
             // 
+            pnl_ana.Controls.Add(panel1);
+            pnl_ana.Controls.Add(pnl_soru_sayilari);
             pnl_ana.Controls.Add(label_dogru_yanlis);
             pnl_ana.Controls.Add(grpbx_yanlislar);
             pnl_ana.Controls.Add(pnl_tuslar);
@@ -74,8 +88,129 @@
             pnl_ana.Controls.Add(pnl_soru_alani);
             pnl_ana.Location = new Point(13, 37);
             pnl_ana.Name = "pnl_ana";
-            pnl_ana.Size = new Size(958, 381);
+            pnl_ana.Size = new Size(958, 428);
             pnl_ana.TabIndex = 0;
+            // 
+            // panel1
+            // 
+            panel1.Controls.Add(label_yanlis_sayisi);
+            panel1.Controls.Add(label_dogru_sayisi);
+            panel1.Controls.Add(label_yazi_yanlis_sayisi);
+            panel1.Controls.Add(label_yazi_dogru_sayisi);
+            panel1.Location = new Point(21, 356);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(295, 53);
+            panel1.TabIndex = 8;
+            // 
+            // label_yanlis_sayisi
+            // 
+            label_yanlis_sayisi.AutoSize = true;
+            label_yanlis_sayisi.BackColor = SystemColors.ControlLightLight;
+            label_yanlis_sayisi.BorderStyle = BorderStyle.FixedSingle;
+            label_yanlis_sayisi.Font = new Font("Verdana", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            label_yanlis_sayisi.Location = new Point(237, 14);
+            label_yanlis_sayisi.Name = "label_yanlis_sayisi";
+            label_yanlis_sayisi.Size = new Size(42, 27);
+            label_yanlis_sayisi.TabIndex = 0;
+            label_yanlis_sayisi.Text = "99";
+            // 
+            // label_dogru_sayisi
+            // 
+            label_dogru_sayisi.AutoSize = true;
+            label_dogru_sayisi.BackColor = SystemColors.ControlLightLight;
+            label_dogru_sayisi.BorderStyle = BorderStyle.FixedSingle;
+            label_dogru_sayisi.Font = new Font("Verdana", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            label_dogru_sayisi.Location = new Point(102, 14);
+            label_dogru_sayisi.Name = "label_dogru_sayisi";
+            label_dogru_sayisi.Size = new Size(42, 27);
+            label_dogru_sayisi.TabIndex = 0;
+            label_dogru_sayisi.Text = "99";
+            // 
+            // label_yazi_yanlis_sayisi
+            // 
+            label_yazi_yanlis_sayisi.AutoSize = true;
+            label_yazi_yanlis_sayisi.Font = new Font("Verdana", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            label_yazi_yanlis_sayisi.Location = new Point(147, 14);
+            label_yazi_yanlis_sayisi.Name = "label_yazi_yanlis_sayisi";
+            label_yazi_yanlis_sayisi.Size = new Size(86, 25);
+            label_yazi_yanlis_sayisi.TabIndex = 0;
+            label_yazi_yanlis_sayisi.Text = "yanlış:";
+            // 
+            // label_yazi_dogru_sayisi
+            // 
+            label_yazi_dogru_sayisi.AutoSize = true;
+            label_yazi_dogru_sayisi.Font = new Font("Verdana", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            label_yazi_dogru_sayisi.Location = new Point(12, 14);
+            label_yazi_dogru_sayisi.Name = "label_yazi_dogru_sayisi";
+            label_yazi_dogru_sayisi.Size = new Size(86, 25);
+            label_yazi_dogru_sayisi.TabIndex = 0;
+            label_yazi_dogru_sayisi.Text = "doğru:";
+            // 
+            // pnl_soru_sayilari
+            // 
+            pnl_soru_sayilari.Controls.Add(label_cevaplanan_sayisi);
+            pnl_soru_sayilari.Controls.Add(label_toplam_soru_sayisi);
+            pnl_soru_sayilari.Controls.Add(label_yazi_soru_sayisi);
+            pnl_soru_sayilari.Controls.Add(label_yazi_cevaplanan);
+            pnl_soru_sayilari.Location = new Point(340, 356);
+            pnl_soru_sayilari.Name = "pnl_soru_sayilari";
+            pnl_soru_sayilari.Size = new Size(407, 53);
+            pnl_soru_sayilari.TabIndex = 7;
+            // 
+            // label_cevaplanan_sayisi
+            // 
+            label_cevaplanan_sayisi.AutoSize = true;
+            label_cevaplanan_sayisi.BackColor = SystemColors.ControlLightLight;
+            label_cevaplanan_sayisi.BorderStyle = BorderStyle.FixedSingle;
+            label_cevaplanan_sayisi.Font = new Font("Verdana", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            label_cevaplanan_sayisi.Location = new Point(162, 14);
+            label_cevaplanan_sayisi.Name = "label_cevaplanan_sayisi";
+            label_cevaplanan_sayisi.Size = new Size(42, 27);
+            label_cevaplanan_sayisi.TabIndex = 0;
+            label_cevaplanan_sayisi.Text = "99";
+            // 
+            // label_toplam_soru_sayisi
+            // 
+            label_toplam_soru_sayisi.AutoSize = true;
+            label_toplam_soru_sayisi.BackColor = SystemColors.ControlLightLight;
+            label_toplam_soru_sayisi.BorderStyle = BorderStyle.FixedSingle;
+            label_toplam_soru_sayisi.Font = new Font("Verdana", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            label_toplam_soru_sayisi.Location = new Point(324, 14);
+            label_toplam_soru_sayisi.Name = "label_toplam_soru_sayisi";
+            label_toplam_soru_sayisi.Size = new Size(56, 27);
+            label_toplam_soru_sayisi.TabIndex = 0;
+            label_toplam_soru_sayisi.Text = "100";
+            // 
+            // label_yazi_soru_sayisi
+            // 
+            label_yazi_soru_sayisi.AutoSize = true;
+            label_yazi_soru_sayisi.Font = new Font("Verdana", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            label_yazi_soru_sayisi.Location = new Point(219, 14);
+            label_yazi_soru_sayisi.Name = "label_yazi_soru_sayisi";
+            label_yazi_soru_sayisi.Size = new Size(98, 25);
+            label_yazi_soru_sayisi.TabIndex = 0;
+            label_yazi_soru_sayisi.Text = "toplam:";
+            // 
+            // label_yazi_cevaplanan
+            // 
+            label_yazi_cevaplanan.AutoSize = true;
+            label_yazi_cevaplanan.Font = new Font("Verdana", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            label_yazi_cevaplanan.Location = new Point(14, 14);
+            label_yazi_cevaplanan.Name = "label_yazi_cevaplanan";
+            label_yazi_cevaplanan.Size = new Size(146, 25);
+            label_yazi_cevaplanan.TabIndex = 0;
+            label_yazi_cevaplanan.Text = "cevaplanan:";
+            // 
+            // label_dogru_yanlis
+            // 
+            label_dogru_yanlis.AutoSize = true;
+            label_dogru_yanlis.Font = new Font("Verdana", 18F, FontStyle.Bold, GraphicsUnit.Point);
+            label_dogru_yanlis.Location = new Point(127, 258);
+            label_dogru_yanlis.Name = "label_dogru_yanlis";
+            label_dogru_yanlis.Size = new Size(137, 36);
+            label_dogru_yanlis.TabIndex = 6;
+            label_dogru_yanlis.Text = "DOĞRU";
+            label_dogru_yanlis.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // grpbx_yanlislar
             // 
@@ -258,15 +393,15 @@
             pnl_soru_alani.Controls.Add(label_esittir_isaret);
             pnl_soru_alani.Controls.Add(label_sag_carpan);
             pnl_soru_alani.Controls.Add(label_x_isaret);
-            pnl_soru_alani.Location = new Point(14, 23);
+            pnl_soru_alani.Location = new Point(14, 27);
             pnl_soru_alani.Name = "pnl_soru_alani";
-            pnl_soru_alani.Size = new Size(406, 121);
+            pnl_soru_alani.Size = new Size(406, 110);
             pnl_soru_alani.TabIndex = 2;
             // 
             // tbox_sonuc_girdi
             // 
             tbox_sonuc_girdi.Font = new Font("Calibri", 28.2F, FontStyle.Bold, GraphicsUnit.Point);
-            tbox_sonuc_girdi.Location = new Point(255, 31);
+            tbox_sonuc_girdi.Location = new Point(255, 27);
             tbox_sonuc_girdi.MaxLength = 2;
             tbox_sonuc_girdi.Name = "tbox_sonuc_girdi";
             tbox_sonuc_girdi.PlaceholderText = "Sonuç";
@@ -278,7 +413,7 @@
             // 
             label_sol_carpan.AutoSize = true;
             label_sol_carpan.Font = new Font("Calibri", 36F, FontStyle.Bold, GraphicsUnit.Point);
-            label_sol_carpan.Location = new Point(19, 22);
+            label_sol_carpan.Location = new Point(19, 18);
             label_sol_carpan.Name = "label_sol_carpan";
             label_sol_carpan.Size = new Size(62, 73);
             label_sol_carpan.TabIndex = 0;
@@ -288,7 +423,7 @@
             // 
             label_esittir_isaret.AutoSize = true;
             label_esittir_isaret.Font = new Font("Calibri", 25.8000011F, FontStyle.Bold, GraphicsUnit.Point);
-            label_esittir_isaret.Location = new Point(204, 32);
+            label_esittir_isaret.Location = new Point(204, 28);
             label_esittir_isaret.Name = "label_esittir_isaret";
             label_esittir_isaret.Size = new Size(45, 54);
             label_esittir_isaret.TabIndex = 0;
@@ -298,7 +433,7 @@
             // 
             label_sag_carpan.AutoSize = true;
             label_sag_carpan.Font = new Font("Calibri", 36F, FontStyle.Bold, GraphicsUnit.Point);
-            label_sag_carpan.Location = new Point(136, 22);
+            label_sag_carpan.Location = new Point(136, 18);
             label_sag_carpan.Name = "label_sag_carpan";
             label_sag_carpan.Size = new Size(62, 73);
             label_sag_carpan.TabIndex = 0;
@@ -308,7 +443,7 @@
             // 
             label_x_isaret.AutoSize = true;
             label_x_isaret.Font = new Font("Calibri", 25.8000011F, FontStyle.Bold, GraphicsUnit.Point);
-            label_x_isaret.Location = new Point(87, 28);
+            label_x_isaret.Location = new Point(87, 24);
             label_x_isaret.Name = "label_x_isaret";
             label_x_isaret.Size = new Size(43, 54);
             label_x_isaret.TabIndex = 0;
@@ -356,22 +491,11 @@
             ayarlanmisSeriSorToolStripMenuItem.Size = new Size(220, 26);
             ayarlanmisSeriSorToolStripMenuItem.Text = "Ayarlanmış Seri Sor";
             // 
-            // label_dogru_yanlis
-            // 
-            label_dogru_yanlis.AutoSize = true;
-            label_dogru_yanlis.Font = new Font("Verdana", 18F, FontStyle.Bold, GraphicsUnit.Point);
-            label_dogru_yanlis.Location = new Point(127, 267);
-            label_dogru_yanlis.Name = "label_dogru_yanlis";
-            label_dogru_yanlis.Size = new Size(137, 36);
-            label_dogru_yanlis.TabIndex = 6;
-            label_dogru_yanlis.Text = "DOĞRU";
-            label_dogru_yanlis.TextAlign = ContentAlignment.MiddleCenter;
-            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(985, 435);
+            ClientSize = new Size(985, 477);
             Controls.Add(pnl_ana);
             Controls.Add(mStrp_ana);
             MainMenuStrip = mStrp_ana;
@@ -379,6 +503,10 @@
             Text = "Çarpma İşlemi Sorucu";
             pnl_ana.ResumeLayout(false);
             pnl_ana.PerformLayout();
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
+            pnl_soru_sayilari.ResumeLayout(false);
+            pnl_soru_sayilari.PerformLayout();
             grpbx_yanlislar.ResumeLayout(false);
             pnl_tuslar.ResumeLayout(false);
             pnl_soru_alani.ResumeLayout(false);
@@ -421,5 +549,15 @@
         private ToolStripMenuItem sıfır0DahilEtme81SoruToolStripMenuItem;
         private ToolStripMenuItem ayarlanmisSeriSorToolStripMenuItem;
         private Label label_dogru_yanlis;
+        private Panel pnl_soru_sayilari;
+        private Label label_toplam_soru_sayisi;
+        private Label label_yazi_soru_sayisi;
+        private Label label_cevaplanan_sayisi;
+        private Label label_yazi_cevaplanan;
+        private Panel panel1;
+        private Label label_dogru_sayisi;
+        private Label label_yazi_dogru_sayisi;
+        private Label label_yanlis_sayisi;
+        private Label label_yazi_yanlis_sayisi;
     }
 }
