@@ -470,7 +470,7 @@
             // 
             tumTabloSorToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { dahilEt100SoruToolStripMenuItem, sıfır0DahilEtme81SoruToolStripMenuItem });
             tumTabloSorToolStripMenuItem.Name = "tumTabloSorToolStripMenuItem";
-            tumTabloSorToolStripMenuItem.Size = new Size(220, 26);
+            tumTabloSorToolStripMenuItem.Size = new Size(224, 26);
             tumTabloSorToolStripMenuItem.Text = "Tüm Tablo Seri Sor ";
             // 
             // dahilEt100SoruToolStripMenuItem
@@ -478,17 +478,19 @@
             dahilEt100SoruToolStripMenuItem.Name = "dahilEt100SoruToolStripMenuItem";
             dahilEt100SoruToolStripMenuItem.Size = new Size(279, 26);
             dahilEt100SoruToolStripMenuItem.Text = "Sıfır (0) dahil et (100 soru)";
+            dahilEt100SoruToolStripMenuItem.Click += dahilEt100SoruToolStripMenuItem_Click;
             // 
             // sıfır0DahilEtme81SoruToolStripMenuItem
             // 
             sıfır0DahilEtme81SoruToolStripMenuItem.Name = "sıfır0DahilEtme81SoruToolStripMenuItem";
             sıfır0DahilEtme81SoruToolStripMenuItem.Size = new Size(279, 26);
             sıfır0DahilEtme81SoruToolStripMenuItem.Text = "Sıfır (0) dahil etme (81 Soru)";
+            sıfır0DahilEtme81SoruToolStripMenuItem.Click += sıfır0DahilEtme81SoruToolStripMenuItem_Click;
             // 
             // ayarlanmisSeriSorToolStripMenuItem
             // 
             ayarlanmisSeriSorToolStripMenuItem.Name = "ayarlanmisSeriSorToolStripMenuItem";
-            ayarlanmisSeriSorToolStripMenuItem.Size = new Size(220, 26);
+            ayarlanmisSeriSorToolStripMenuItem.Size = new Size(224, 26);
             ayarlanmisSeriSorToolStripMenuItem.Text = "Ayarlanmış Seri Sor";
             // 
             // Form1

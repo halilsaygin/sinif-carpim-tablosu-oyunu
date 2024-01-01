@@ -15,11 +15,7 @@ namespace CarpimTablosuSorucu
             timer = new System.Windows.Forms.Timer();
             sorular = soruListesiOlustur(false);
             toplam_soru_sayisi = 81;
-            cevaplanan_soru_sayisi = 0;
-            dogru_sayisi = 0;
-            yanlis_sayisi = 0;
-            yazdir_tumSoru_cevaplananSoru(toplam_soru_sayisi, cevaplanan_soru_sayisi);
-            yazdir_dogruSayisi_yanlisSayisi(dogru_sayisi, yanlis_sayisi);
+            soru_bilgiEtiketleri_duzenle(toplam_soru_sayisi); // soru bilgi etiketlerindeki sayýlarý baþlangýç durumuna ayarlar
             timer.Tick += timer_Tick;// Timer'ýn Tick olayýna bir iþlem ekleyin
             timer.Interval = 1000; // 1sn göster doðru yanlýþý
             label_dogru_yanlis.Text = "";
@@ -108,7 +104,6 @@ namespace CarpimTablosuSorucu
                 string yanlis_yapýlan_soru = sol_carpan + "x" + sag_carpan;
                 ListViewItem item = new ListViewItem(yanlis_yapýlan_soru);
                 list_yanlislar.Items.Add(item);
-                //MessageBox.Show("Yanlýþ");
             }
             yazdir_dogruSayisi_yanlisSayisi(dogru_sayisi, yanlis_sayisi);
             cevaplanan_soru_sayisi++;
@@ -117,8 +112,42 @@ namespace CarpimTablosuSorucu
             if (sorular.Count != 0) soru_olustur(); else MessageBox.Show("Tüm Sorular Soruldu!", "BÝTTÝ");
         }
 
+        // 0 dahil yeni 100 soruluk yeni seri oluþturur - menu click 
+        private void dahilEt100SoruToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Yeni soru serisi oluþturuldu.\n0'lardan 9'lara 100 soru sorulacak.");
+            sorular = soruListesiOlustur(true);
+            list_yanlislar.Clear();
+            toplam_soru_sayisi = 100;
+            soru_bilgiEtiketleri_duzenle(toplam_soru_sayisi);
+            soru_olustur();
+        }
+
+        // 1'lerden 9'lara 81 soruluk yeni seri oluþturur - menu click 
+        private void sýfýr0DahilEtme81SoruToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Yeni soru serisi oluþturuldu.\n1'lerden 9'lara 81 soru sorulacak.");
+            sorular = soruListesiOlustur(false);
+            list_yanlislar.Clear();
+            toplam_soru_sayisi = 81;
+            soru_bilgiEtiketleri_duzenle(toplam_soru_sayisi);
+            soru_olustur();
+        }
+
         #endregion
 
+        private void soru_bilgiEtiketleri_duzenle(int toplam_soru_sayisi)
+        {
+            cevaplanan_soru_sayisi = 0;
+            dogru_sayisi = 0;
+            yanlis_sayisi = 0;
+            yazdir_tumSoru_cevaplananSoru(toplam_soru_sayisi, cevaplanan_soru_sayisi);
+            yazdir_dogruSayisi_yanlisSayisi(dogru_sayisi, yanlis_sayisi);
+        }
+
+        /// <summary>
+        /// Rastgele soru oluþturur ve sol ve sað çarpanlara yazar
+        /// </summary>
         private void soru_olustur()
         {
             // Rastgele bir soru seçin
@@ -127,6 +156,12 @@ namespace CarpimTablosuSorucu
             label_sag_carpan.Text = sag_carpan = rastgeleSoru.Substring(2, 1);
         }
 
+        /// <summary>
+        /// aldýðý sorular listesinden rastegele bir soru döndürürür 
+        /// ve bu soruyu listeden çýkarýr.
+        /// </summary>
+        /// <param name="sorular"></param>
+        /// <returns></returns>
         private string rastgeleSoruGetir(List<string> sorular)
         {
             int randomIndex = new Random().Next(sorular.Count);
@@ -136,6 +171,10 @@ namespace CarpimTablosuSorucu
             return randomElement;
         }
 
+        /// <summary>
+        /// sonucu (doðru-yanlýþ) alýr ve ilgili labelda gösterir-yazdýrýr.
+        /// </summary>
+        /// <param name="sonuc"></param>
         private void sonuc_yazdir(string sonuc)
         {
             if (sonuc == "doðru")
@@ -156,19 +195,33 @@ namespace CarpimTablosuSorucu
 
         }
 
+        /// <summary>
+        /// 1den 9'a rastgele rakam oluþturur.
+        /// </summary>
+        /// <returns></returns>
         public static int randomRakam_1den9a()
         {
             return new Random().Next(1, 10);
         }
 
+        /// <summary>
+        /// 0'dan 9'a rastgele rakam oluþturur.
+        /// </summary>
+        /// <returns></returns>
         public static int randomRakam_0dan9a()
         {
             return new Random().Next(0, 10);
         }
 
+        /// <summary>
+        /// soru listesi oluþturur. aldýðý parametreye göre
+        /// 0'dahil 100 tane veya dahil deðil 81 tane
+        /// </summary>
+        /// <param name="sifirDahil"></param>
+        /// <returns></returns>
         private List<string> soruListesiOlustur(bool sifirDahil)
         {
-            int baslangic = sifirDahil ? 0 : 1;
+            int baslangic = sifirDahil ? 0 : 1;//0 dahil olma olmama durumu
 
             // Sorularý oluþtur
             sorular = new List<string>();
@@ -192,19 +245,27 @@ namespace CarpimTablosuSorucu
             timer.Stop();
         }
 
+        /// <summary>
+        /// toplam soru ve cevaplanan soru yazdýrýr.
+        /// </summary>
+        /// <param name="toplam_soru_sayisi"></param>
+        /// <param name="cevaplanan_soru_sayisi"></param>
         private void yazdir_tumSoru_cevaplananSoru(int toplam_soru_sayisi, int cevaplanan_soru_sayisi)
         {
             label_toplam_soru_sayisi.Text = Convert.ToString(toplam_soru_sayisi);
             label_cevaplanan_sayisi.Text = Convert.ToString(cevaplanan_soru_sayisi);
         }
 
+        /// <summary>
+        /// doðru ve yanlýþ sayýsýný ilgili label'a yazdýrýr
+        /// </summary>
+        /// <param name="dogru_sayisi"></param>
+        /// <param name="yanlis_sayisi"></param>
         private void yazdir_dogruSayisi_yanlisSayisi(int dogru_sayisi, int yanlis_sayisi)
         {
             label_dogru_sayisi.Text = Convert.ToString(dogru_sayisi);
             label_yanlis_sayisi.Text = Convert.ToString(yanlis_sayisi);
         }
-
-
 
     }
 }
