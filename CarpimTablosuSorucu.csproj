@@ -6,6 +6,12 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <StartupObject>CarpimTablosuSorucu.Program</StartupObject>
+    <ApplicationIcon>icon_app.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="icon_app.ico" />
+  </ItemGroup>
 
 </Project>
