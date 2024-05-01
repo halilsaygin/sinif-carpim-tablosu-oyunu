@@ -1,24 +1,32 @@
+using System.Windows.Forms;
+using System.Media;
 namespace CarpimTablosuSorucu
 {
     public partial class Form_Ana : Form
     {
         private Button[] number_keys;
-        string sol_carpan, sag_carpan;
+        string sol_carpan, sag_carpan, carpim;
         System.Windows.Forms.Timer timer;
         private List<string> sorular;
+        private SoundPlayer dogruSesi;
+        private SoundPlayer yanlisSesi;
         int dogru_sayisi, yanlis_sayisi;
         int toplam_soru_sayisi, cevaplanan_soru_sayisi;
+        int basariYuzdesi;
 
         public Form_Ana()
         {
             InitializeComponent();
             this.StartPosition = FormStartPosition.CenterScreen;// Formu ekranýn ortasýna konumlandýrýn
+            dogruSesi = new SoundPlayer(Properties.Resources.dogruSesi);
+            yanlisSesi = new SoundPlayer(Properties.Resources.yanlisSesi);
             timer = new System.Windows.Forms.Timer();
             sorular = SoruListesiOlustur(new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9 });
             toplam_soru_sayisi = 81;
+            basariYuzdesi = 0;
             soru_bilgiEtiketleri_duzenle(toplam_soru_sayisi); // soru bilgi etiketlerindeki sayýlarý baþlangýç durumuna ayarlar
             timer.Tick += timer_Tick;// Timer'ýn Tick olayýna bir iþlem ekleyin
-            timer.Interval = 1000; // 1sn göster doðru yanlýþý
+            timer.Interval = 1500; // 1sn göster doðru yanlýþý
             label_dogru_yanlis.Text = "";
             number_keys = new Button[] { btn_0, btn_1, btn_2, btn_3, btn_4, btn_5, btn_6, btn_7, btn_8, btn_9 };
             bind_btn_clicks(); // rakam tuþlarýný tek bir click event'ine baðlar.
@@ -88,26 +96,55 @@ namespace CarpimTablosuSorucu
                 return;
             }
             string sonuc_girdi = tbox_sonuc_girdi.Text;
-            if (Convert.ToInt32(sol_carpan) * Convert.ToInt32(sag_carpan) == Convert.ToInt32(sonuc_girdi))
+            carpim = Convert.ToString(Convert.ToInt32(sol_carpan) * Convert.ToInt32(sag_carpan));
+            if (Convert.ToInt32(carpim) == Convert.ToInt32(sonuc_girdi))
             {
                 sonuc_yazdir("doðru");
                 dogru_sayisi++;
+                pctrBx_TepkiYuz.Image = Properties.Resources.basarili_yuz;
+                dogruSesi.Play();
             }
             else
             {
                 sonuc_yazdir("yanlýþ");
                 yanlis_sayisi++;
-                string yanlis_yapýlan_soru = sol_carpan + "x" + sag_carpan;
+                pctrBx_TepkiYuz.Image = Properties.Resources.basarisiz_yuz;
+                yanlisSesi.Play();
+                string yanlis_yapýlan_soru = sol_carpan + "x" + sag_carpan + "=" + sonuc_girdi;
                 ListViewItem item = new ListViewItem(yanlis_yapýlan_soru);
                 list_yanlislar.Items.Add(item);
             }
             yazdir_dogruSayisi_yanlisSayisi(dogru_sayisi, yanlis_sayisi);
             cevaplanan_soru_sayisi++;
             yazdir_tumSoru_cevaplananSoru(toplam_soru_sayisi, cevaplanan_soru_sayisi);
+            yazdir_basariYuzdesi(dogru_sayisi, toplam_soru_sayisi);
             tbox_sonuc_girdi.Text = "";
             if (sorular.Count != 0) soru_olustur(); else MessageBox.Show("Tüm Sorular Soruldu!", "BÝTTÝ");
         }
 
+        // Yeni tur baþlatma için seçenek ayarlama penceresini açar.
+        private void YeniTurBaslatToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form_TurAyarla form_TurAyarla = new();
+            form_TurAyarla.ShowDialog();
+        }
+
+        // Sýnýf Listesi penceresini açar.
+        private void SinifListesiToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form_SinifListesi form_SinifListesi = new();
+            form_SinifListesi.ShowDialog();
+        }
+
+        // Öðrenci Durum penceresini açar
+        private void ogrenciDurumToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Form_OgrenciDurum form_OgrenciDurum = new();
+            form_OgrenciDurum.ShowDialog();
+        }
+
+
+        /*
         // 0 dahil yeni 100 soruluk yeni seri oluþturur - menu click 
         private void dahilEt100SoruToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -149,8 +186,17 @@ namespace CarpimTablosuSorucu
                 MessageBox.Show("Hiçbir çarpan seçmediniz!", "UYARI");
             }
         }
+        */
+
+
+
+
 
         #endregion
+
+
+
+
         // Alýnan çarpan listesine göre Seri baþlatýr.
         private void Seri_Baslat(int[] carpanListe)
         {
@@ -164,6 +210,12 @@ namespace CarpimTablosuSorucu
             soru_olustur();
         }
 
+
+        /// <summary>
+        /// tamsayý halindeki çarpanlarý string bir deðiþken içine yazar.
+        /// </summary>
+        /// <param name="carpanListe"></param>
+        /// <returns></returns>
         private string Carpanlarin_Str_Listesi_Al(int[] carpanListe)
         {
             string liste = "";
@@ -174,13 +226,19 @@ namespace CarpimTablosuSorucu
             return liste;
         }
 
+        /// <summary>
+        /// soru bilgi etiketlerini sýfýrlar, baþlangýç durumuna getirir.
+        /// </summary>
+        /// <param name="toplam_soru_sayisi"></param>
         private void soru_bilgiEtiketleri_duzenle(int toplam_soru_sayisi)
         {
             cevaplanan_soru_sayisi = 0;
             dogru_sayisi = 0;
             yanlis_sayisi = 0;
+            basariYuzdesi = 0;
             yazdir_tumSoru_cevaplananSoru(toplam_soru_sayisi, cevaplanan_soru_sayisi);
             yazdir_dogruSayisi_yanlisSayisi(dogru_sayisi, yanlis_sayisi);
+            yazdir_basariYuzdesi(dogru_sayisi, toplam_soru_sayisi);
         }
 
         /// <summary>
@@ -195,8 +253,7 @@ namespace CarpimTablosuSorucu
         }
 
         /// <summary>
-        /// aldýðý sorular listesinden rastegele bir soru döndürürür 
-        /// ve bu soruyu listeden çýkarýr.
+        /// Aldýðý sorular listesinden rastegele bir soru döndürürür ve bu soruyu listeden çýkarýr.
         /// </summary>
         /// <param name="sorular"></param>
         /// <returns></returns>
@@ -223,7 +280,7 @@ namespace CarpimTablosuSorucu
             else
             {
                 label_dogru_yanlis.ForeColor = Color.Red;
-                label_dogru_yanlis.Text = "YANLIÞ";
+                label_dogru_yanlis.Text = "YANLIÞ\n" + sol_carpan + "x" + sag_carpan + "=" + carpim;
             }
 
             // Timer'ý baþlatýn
@@ -277,6 +334,9 @@ namespace CarpimTablosuSorucu
             // Timer'ýn Tick olayý tetiklendiðinde, label'ýn içini temizleyin
             label_dogru_yanlis.Text = "";
 
+            // tepki yüzü varsayýlan hale döndür
+            pctrBx_TepkiYuz.Image = Properties.Resources.bekleme_yuz;
+
             // Timer'ý durdurun
             timer.Stop();
         }
@@ -303,5 +363,10 @@ namespace CarpimTablosuSorucu
             label_yanlis_sayisi.Text = Convert.ToString(yanlis_sayisi);
         }
 
+        private void yazdir_basariYuzdesi(int dogru_sayisi, int toplam_soru_sayisi)
+        {
+            basariYuzdesi = dogru_sayisi * 100 / toplam_soru_sayisi;
+            label_basariYuzdesi.Text = Convert.ToString(basariYuzdesi);
+        }
     }
 }
