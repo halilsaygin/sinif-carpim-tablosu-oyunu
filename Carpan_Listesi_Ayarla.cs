@@ -22,8 +22,8 @@ namespace CarpimTablosuSorucu
             kutular = new CheckBox[] { chck_0_lar, chck_1_ler, chck_2_ler,
                                        chck_3_ler, chck_4_ler, chck_5_ler,
                                        chck_6_lar, chck_7_ler, chck_8_ler,chck_9_lar};
-            
-            secilen_kutular = new List<string> {};
+
+            secilen_kutular = new List<string> { };
             carpan_liste = Array.Empty<int>();
         }
 
@@ -37,13 +37,18 @@ namespace CarpimTablosuSorucu
                 }
             }
 
-             if (secilen_kutular.Count != 0)
-                {
-                    carpan_liste = olustur_carpan_liste(secilen_kutular);
-                }
+            if (secilen_kutular.Count != 0)
+            {
+                carpan_liste = olustur_carpan_liste(secilen_kutular);
+            }
+            else
+            {
+                MessageBox.Show("Hiçbir çarpan seçmediniz!", "UYARI");
+                return;
+            }
 
-             this.Close();
-               
+            this.Close();
+
         }
 
         private int[] olustur_carpan_liste(List<string> liste)
@@ -53,7 +58,7 @@ namespace CarpimTablosuSorucu
             for (int i = 0; i < liste.Count; i++)
             {
 
-                carpan_liste[i] = Convert.ToInt32(liste.ElementAt(i).Substring(StartIndex,1));
+                carpan_liste[i] = Convert.ToInt32(liste.ElementAt(i).Substring(StartIndex, 1));
             }
             return carpan_liste;
         }

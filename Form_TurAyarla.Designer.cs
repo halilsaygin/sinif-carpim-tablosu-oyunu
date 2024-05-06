@@ -32,7 +32,7 @@
             cmbx_birincilSecenek = new ComboBox();
             grpbx_turMod = new GroupBox();
             rdbtn_ogrenciBazli = new RadioButton();
-            rdbtn_serbetTur = new RadioButton();
+            rdbtn_serbestTur = new RadioButton();
             cmbx_ikincilSecenek = new ComboBox();
             btn_tamam = new Button();
             grpbx_turMod.SuspendLayout();
@@ -52,7 +52,6 @@
             // cmbx_birincilSecenek
             // 
             cmbx_birincilSecenek.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
-            cmbx_birincilSecenek.Items.AddRange(new object[] { "Tüm Tablo Sor", "Belli Bir Aralık Sor" });
             cmbx_birincilSecenek.Location = new Point(15, 175);
             cmbx_birincilSecenek.Margin = new Padding(4);
             cmbx_birincilSecenek.Name = "cmbx_birincilSecenek";
@@ -60,11 +59,12 @@
             cmbx_birincilSecenek.TabIndex = 2;
             cmbx_birincilSecenek.TabStop = false;
             cmbx_birincilSecenek.Text = "Seçin...";
+            cmbx_birincilSecenek.SelectedIndexChanged += cmbx_birincilSecenek_SelectedIndexChanged;
             // 
             // grpbx_turMod
             // 
             grpbx_turMod.Controls.Add(rdbtn_ogrenciBazli);
-            grpbx_turMod.Controls.Add(rdbtn_serbetTur);
+            grpbx_turMod.Controls.Add(rdbtn_serbestTur);
             grpbx_turMod.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point);
             grpbx_turMod.Location = new Point(15, 58);
             grpbx_turMod.Margin = new Padding(4);
@@ -85,19 +85,21 @@
             rdbtn_ogrenciBazli.TabIndex = 0;
             rdbtn_ogrenciBazli.Text = "Öğrenci Bazlı";
             rdbtn_ogrenciBazli.UseVisualStyleBackColor = true;
+            rdbtn_ogrenciBazli.CheckedChanged += rdbtn_ogrenciBazli_CheckedChanged;
             // 
-            // rdbtn_serbetTur
+            // rdbtn_serbestTur
             // 
-            rdbtn_serbetTur.AutoSize = true;
-            rdbtn_serbetTur.Checked = true;
-            rdbtn_serbetTur.Location = new Point(19, 38);
-            rdbtn_serbetTur.Margin = new Padding(4);
-            rdbtn_serbetTur.Name = "rdbtn_serbetTur";
-            rdbtn_serbetTur.Size = new Size(135, 32);
-            rdbtn_serbetTur.TabIndex = 0;
-            rdbtn_serbetTur.TabStop = true;
-            rdbtn_serbetTur.Text = "Serbest Tur";
-            rdbtn_serbetTur.UseVisualStyleBackColor = true;
+            rdbtn_serbestTur.AutoSize = true;
+            rdbtn_serbestTur.Checked = true;
+            rdbtn_serbestTur.Location = new Point(19, 38);
+            rdbtn_serbestTur.Margin = new Padding(4);
+            rdbtn_serbestTur.Name = "rdbtn_serbestTur";
+            rdbtn_serbestTur.Size = new Size(135, 32);
+            rdbtn_serbestTur.TabIndex = 0;
+            rdbtn_serbestTur.TabStop = true;
+            rdbtn_serbestTur.Text = "Serbest Tur";
+            rdbtn_serbestTur.UseVisualStyleBackColor = true;
+            rdbtn_serbestTur.CheckedChanged += rdbtn_serbestTur_CheckedChanged;
             // 
             // cmbx_ikincilSecenek
             // 
@@ -124,6 +126,7 @@
             btn_tamam.Text = "Tamam";
             btn_tamam.TextAlign = ContentAlignment.MiddleRight;
             btn_tamam.UseVisualStyleBackColor = false;
+            btn_tamam.Click += btn_tamam_Click;
             // 
             // Form_TurAyarla
             // 
@@ -154,7 +157,7 @@
         private Label label_baslik;
         private ComboBox cmbx_birincilSecenek;
         private GroupBox grpbx_turMod;
-        private RadioButton rdbtn_serbetTur;
+        private RadioButton rdbtn_serbestTur;
         private RadioButton rdbtn_ogrenciBazli;
         private ComboBox cmbx_ikincilSecenek;
         private Button btn_tamam;

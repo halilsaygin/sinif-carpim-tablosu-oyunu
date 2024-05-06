@@ -127,6 +127,7 @@ namespace CarpimTablosuSorucu
         {
             Form_TurAyarla form_TurAyarla = new();
             form_TurAyarla.ShowDialog();
+            Seri_Baslat(form_TurAyarla.carpanListesi);
         }
 
         // Sýnýf Listesi penceresini açar.
