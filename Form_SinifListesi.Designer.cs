@@ -34,10 +34,10 @@
             tbox_ogrenciNo = new TextBox();
             btn_ekle = new Button();
             btn_sil = new Button();
-            dataGridView1 = new DataGridView();
+            datagvw_liste = new DataGridView();
             panel1 = new Panel();
             panel2 = new Panel();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)datagvw_liste).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             SuspendLayout();
@@ -68,21 +68,19 @@
             // 
             tbox_ogrenciAdSoyad.Font = new Font("Outfit Medium", 11.999999F, FontStyle.Bold, GraphicsUnit.Point);
             tbox_ogrenciAdSoyad.Location = new Point(209, 14);
-            tbox_ogrenciAdSoyad.Margin = new Padding(4, 4, 4, 4);
+            tbox_ogrenciAdSoyad.Margin = new Padding(4);
             tbox_ogrenciAdSoyad.Name = "tbox_ogrenciAdSoyad";
             tbox_ogrenciAdSoyad.Size = new Size(272, 33);
             tbox_ogrenciAdSoyad.TabIndex = 3;
-            tbox_ogrenciAdSoyad.Text = "Halil SAYGIN";
             // 
             // tbox_ogrenciNo
             // 
             tbox_ogrenciNo.Font = new Font("Outfit Medium", 11.999999F, FontStyle.Bold, GraphicsUnit.Point);
             tbox_ogrenciNo.Location = new Point(209, 58);
-            tbox_ogrenciNo.Margin = new Padding(4, 4, 4, 4);
+            tbox_ogrenciNo.Margin = new Padding(4);
             tbox_ogrenciNo.Name = "tbox_ogrenciNo";
             tbox_ogrenciNo.Size = new Size(75, 33);
             tbox_ogrenciNo.TabIndex = 3;
-            tbox_ogrenciNo.Text = "357";
             // 
             // btn_ekle
             // 
@@ -97,6 +95,7 @@
             btn_ekle.TabIndex = 5;
             btn_ekle.Text = "Ekle";
             btn_ekle.UseVisualStyleBackColor = false;
+            btn_ekle.Click += btn_ekle_Click;
             // 
             // btn_sil
             // 
@@ -111,17 +110,22 @@
             btn_sil.TabIndex = 5;
             btn_sil.Text = "Sil";
             btn_sil.UseVisualStyleBackColor = false;
+            btn_sil.Click += btn_sil_Click;
             // 
-            // dataGridView1
+            // datagvw_liste
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(42, 241);
-            dataGridView1.Margin = new Padding(4, 4, 4, 4);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.RowTemplate.Height = 25;
-            dataGridView1.Size = new Size(442, 326);
-            dataGridView1.TabIndex = 6;
+            datagvw_liste.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            datagvw_liste.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            datagvw_liste.Location = new Point(42, 241);
+            datagvw_liste.Margin = new Padding(4);
+            datagvw_liste.MultiSelect = false;
+            datagvw_liste.Name = "datagvw_liste";
+            datagvw_liste.RowHeadersWidth = 51;
+            datagvw_liste.RowTemplate.Height = 25;
+            datagvw_liste.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            datagvw_liste.Size = new Size(442, 326);
+            datagvw_liste.TabIndex = 6;
+            datagvw_liste.CellContentClick += datagvw_liste_CellContentClick;
             // 
             // panel1
             // 
@@ -130,7 +134,7 @@
             panel1.Controls.Add(label_ogrenciNo);
             panel1.Controls.Add(tbox_ogrenciNo);
             panel1.Location = new Point(15, 15);
-            panel1.Margin = new Padding(4, 4, 4, 4);
+            panel1.Margin = new Padding(4);
             panel1.Name = "panel1";
             panel1.Size = new Size(498, 109);
             panel1.TabIndex = 7;
@@ -140,7 +144,7 @@
             panel2.Controls.Add(btn_sil);
             panel2.Controls.Add(btn_ekle);
             panel2.Location = new Point(102, 136);
-            panel2.Margin = new Padding(4, 4, 4, 4);
+            panel2.Margin = new Padding(4);
             panel2.Name = "panel2";
             panel2.Size = new Size(324, 88);
             panel2.TabIndex = 8;
@@ -152,16 +156,16 @@
             ClientSize = new Size(527, 593);
             Controls.Add(panel2);
             Controls.Add(panel1);
-            Controls.Add(dataGridView1);
+            Controls.Add(datagvw_liste);
             FormBorderStyle = FormBorderStyle.FixedDialog;
-            Margin = new Padding(4, 4, 4, 4);
+            Margin = new Padding(4);
             MaximumSize = new Size(545, 640);
             MinimumSize = new Size(545, 640);
             Name = "Form_SinifListesi";
             ShowIcon = false;
             StartPosition = FormStartPosition.CenterParent;
             Text = "Sınıf Listesi";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)datagvw_liste).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
@@ -176,7 +180,7 @@
         private TextBox tbox_ogrenciNo;
         private Button btn_ekle;
         private Button btn_sil;
-        private DataGridView dataGridView1;
+        private DataGridView datagvw_liste;
         private Panel panel1;
         private Panel panel2;
     }

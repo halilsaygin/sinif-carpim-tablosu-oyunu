@@ -35,6 +35,7 @@
             rdbtn_serbestTur = new RadioButton();
             cmbx_ikincilSecenek = new ComboBox();
             btn_tamam = new Button();
+            cmbx_ogrenciSec = new ComboBox();
             grpbx_turMod.SuspendLayout();
             SuspendLayout();
             // 
@@ -52,7 +53,7 @@
             // cmbx_birincilSecenek
             // 
             cmbx_birincilSecenek.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
-            cmbx_birincilSecenek.Location = new Point(15, 175);
+            cmbx_birincilSecenek.Location = new Point(15, 182);
             cmbx_birincilSecenek.Margin = new Padding(4);
             cmbx_birincilSecenek.Name = "cmbx_birincilSecenek";
             cmbx_birincilSecenek.Size = new Size(342, 36);
@@ -104,7 +105,7 @@
             // cmbx_ikincilSecenek
             // 
             cmbx_ikincilSecenek.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
-            cmbx_ikincilSecenek.Location = new Point(15, 241);
+            cmbx_ikincilSecenek.Location = new Point(15, 244);
             cmbx_ikincilSecenek.Margin = new Padding(4);
             cmbx_ikincilSecenek.Name = "cmbx_ikincilSecenek";
             cmbx_ikincilSecenek.Size = new Size(342, 36);
@@ -118,7 +119,7 @@
             btn_tamam.Cursor = Cursors.Hand;
             btn_tamam.FlatStyle = FlatStyle.Flat;
             btn_tamam.Font = new Font("Outfit", 16.1999989F, FontStyle.Bold, GraphicsUnit.Point);
-            btn_tamam.Location = new Point(124, 312);
+            btn_tamam.Location = new Point(124, 368);
             btn_tamam.Margin = new Padding(4, 2, 4, 2);
             btn_tamam.Name = "btn_tamam";
             btn_tamam.Size = new Size(125, 74);
@@ -128,19 +129,32 @@
             btn_tamam.UseVisualStyleBackColor = false;
             btn_tamam.Click += btn_tamam_Click;
             // 
+            // cmbx_ogrenciSec
+            // 
+            cmbx_ogrenciSec.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            cmbx_ogrenciSec.Location = new Point(15, 306);
+            cmbx_ogrenciSec.Margin = new Padding(4);
+            cmbx_ogrenciSec.Name = "cmbx_ogrenciSec";
+            cmbx_ogrenciSec.Size = new Size(342, 36);
+            cmbx_ogrenciSec.TabIndex = 2;
+            cmbx_ogrenciSec.TabStop = false;
+            cmbx_ogrenciSec.Text = "Öğrenci Seçin...";
+            cmbx_ogrenciSec.Visible = false;
+            cmbx_ogrenciSec.SelectedIndexChanged += cmbx_ogrenciSec_SelectedIndexChanged;
+            // 
             // Form_TurAyarla
             // 
             AutoScaleDimensions = new SizeF(120F, 120F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(382, 413);
+            ClientSize = new Size(382, 478);
             Controls.Add(btn_tamam);
             Controls.Add(grpbx_turMod);
             Controls.Add(cmbx_ikincilSecenek);
+            Controls.Add(cmbx_ogrenciSec);
             Controls.Add(cmbx_birincilSecenek);
             Controls.Add(label_baslik);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             Margin = new Padding(4);
-            MaximumSize = new Size(400, 460);
             MinimumSize = new Size(400, 460);
             Name = "Form_TurAyarla";
             ShowIcon = false;
@@ -161,5 +175,6 @@
         private RadioButton rdbtn_ogrenciBazli;
         private ComboBox cmbx_ikincilSecenek;
         private Button btn_tamam;
+        private ComboBox cmbx_ogrenciSec;
     }
 }

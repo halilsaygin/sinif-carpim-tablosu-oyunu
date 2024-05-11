@@ -31,6 +31,7 @@ namespace CarpimTablosuSorucu
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form_Ana));
             pnl_ana = new Panel();
+            btn_yanlisKayit = new Button();
             pctrBx_TepkiYuz = new PictureBox();
             panel2 = new Panel();
             label_yuzdeIsareti = new Label();
@@ -89,6 +90,7 @@ namespace CarpimTablosuSorucu
             // 
             // pnl_ana
             // 
+            pnl_ana.Controls.Add(btn_yanlisKayit);
             pnl_ana.Controls.Add(pctrBx_TepkiYuz);
             pnl_ana.Controls.Add(panel2);
             pnl_ana.Controls.Add(panel1);
@@ -105,12 +107,25 @@ namespace CarpimTablosuSorucu
             pnl_ana.Size = new Size(958, 582);
             pnl_ana.TabIndex = 0;
             // 
+            // btn_yanlisKayit
+            // 
+            btn_yanlisKayit.AutoSize = true;
+            btn_yanlisKayit.Font = new Font("Calibri", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point);
+            btn_yanlisKayit.Image = Properties.Resources.save;
+            btn_yanlisKayit.Location = new Point(630, 312);
+            btn_yanlisKayit.Margin = new Padding(2);
+            btn_yanlisKayit.Name = "btn_yanlisKayit";
+            btn_yanlisKayit.Size = new Size(38, 38);
+            btn_yanlisKayit.TabIndex = 0;
+            btn_yanlisKayit.UseVisualStyleBackColor = true;
+            btn_yanlisKayit.Click += btn_yanlisKayit_Click;
+            // 
             // pctrBx_TepkiYuz
             // 
             pctrBx_TepkiYuz.Image = Properties.Resources.bekleme_yuz;
             pctrBx_TepkiYuz.InitialImage = null;
             pctrBx_TepkiYuz.Location = new Point(476, 375);
-            pctrBx_TepkiYuz.Margin = new Padding(4, 4, 4, 4);
+            pctrBx_TepkiYuz.Margin = new Padding(4);
             pctrBx_TepkiYuz.Name = "pctrBx_TepkiYuz";
             pctrBx_TepkiYuz.Size = new Size(180, 180);
             pctrBx_TepkiYuz.SizeMode = PictureBoxSizeMode.Zoom;
@@ -523,13 +538,13 @@ namespace CarpimTablosuSorucu
             // 
             // tbox_sonuc_girdi
             // 
-            tbox_sonuc_girdi.Font = new Font("Calibri", 28.2F, FontStyle.Bold, GraphicsUnit.Point);
-            tbox_sonuc_girdi.Location = new Point(249, 29);
+            tbox_sonuc_girdi.Font = new Font("Calibri", 42F, FontStyle.Bold, GraphicsUnit.Point);
+            tbox_sonuc_girdi.Location = new Point(253, 16);
             tbox_sonuc_girdi.Margin = new Padding(2);
             tbox_sonuc_girdi.MaxLength = 2;
             tbox_sonuc_girdi.Name = "tbox_sonuc_girdi";
-            tbox_sonuc_girdi.PlaceholderText = "Sonuç";
-            tbox_sonuc_girdi.Size = new Size(145, 65);
+            tbox_sonuc_girdi.PlaceholderText = "?";
+            tbox_sonuc_girdi.Size = new Size(145, 93);
             tbox_sonuc_girdi.TabIndex = 1;
             tbox_sonuc_girdi.TextAlign = HorizontalAlignment.Center;
             // 
@@ -548,7 +563,7 @@ namespace CarpimTablosuSorucu
             // 
             label_esittir_isaret.AutoSize = true;
             label_esittir_isaret.Font = new Font("Calibri", 25.8000011F, FontStyle.Bold, GraphicsUnit.Point);
-            label_esittir_isaret.Location = new Point(204, 35);
+            label_esittir_isaret.Location = new Point(204, 33);
             label_esittir_isaret.Margin = new Padding(2, 0, 2, 0);
             label_esittir_isaret.Name = "label_esittir_isaret";
             label_esittir_isaret.Size = new Size(45, 54);
@@ -570,7 +585,7 @@ namespace CarpimTablosuSorucu
             // 
             label_x_isaret.AutoSize = true;
             label_x_isaret.Font = new Font("Calibri", 25.8000011F, FontStyle.Bold, GraphicsUnit.Point);
-            label_x_isaret.Location = new Point(82, 35);
+            label_x_isaret.Location = new Point(82, 33);
             label_x_isaret.Margin = new Padding(2, 0, 2, 0);
             label_x_isaret.Name = "label_x_isaret";
             label_x_isaret.Size = new Size(43, 54);
@@ -597,7 +612,7 @@ namespace CarpimTablosuSorucu
             // yeniTurBaşlatToolStripMenuItem
             // 
             yeniTurBaşlatToolStripMenuItem.Name = "yeniTurBaşlatToolStripMenuItem";
-            yeniTurBaşlatToolStripMenuItem.Size = new Size(188, 26);
+            yeniTurBaşlatToolStripMenuItem.Size = new Size(224, 26);
             yeniTurBaşlatToolStripMenuItem.Text = "Yeni Tur Başlat";
             yeniTurBaşlatToolStripMenuItem.Click += YeniTurBaslatToolStripMenuItem_Click;
             // 
@@ -611,14 +626,14 @@ namespace CarpimTablosuSorucu
             // sinifListesiToolStripMenuItem
             // 
             sinifListesiToolStripMenuItem.Name = "sinifListesiToolStripMenuItem";
-            sinifListesiToolStripMenuItem.Size = new Size(193, 26);
+            sinifListesiToolStripMenuItem.Size = new Size(224, 26);
             sinifListesiToolStripMenuItem.Text = "Sınıf Listesi";
             sinifListesiToolStripMenuItem.Click += SinifListesiToolStripMenuItem_Click;
             // 
             // ogrenciDurumToolStripMenuItem
             // 
             ogrenciDurumToolStripMenuItem.Name = "ogrenciDurumToolStripMenuItem";
-            ogrenciDurumToolStripMenuItem.Size = new Size(193, 26);
+            ogrenciDurumToolStripMenuItem.Size = new Size(224, 26);
             ogrenciDurumToolStripMenuItem.Text = "Öğrenci Durum";
             ogrenciDurumToolStripMenuItem.Click += ogrenciDurumToolStripMenuItem_Click;
             // 
@@ -709,5 +724,6 @@ namespace CarpimTablosuSorucu
         private Label label_basariYuzdesi;
         private PictureBox pctrBx_TepkiYuz;
         private ToolStripMenuItem yeniTurBaşlatToolStripMenuItem;
+        private Button btn_yanlisKayit;
     }
 }
