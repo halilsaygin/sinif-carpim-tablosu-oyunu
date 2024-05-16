@@ -19,6 +19,7 @@ namespace CarpimTablosuSorucu
         {
             InitializeComponent();
             this.StartPosition = FormStartPosition.CenterScreen;// Formu ekranýn ortasýna konumlandýrýn
+            VeritabaniKontrol();
             dogruSesi = new SoundPlayer(Properties.Resources.dogruSesi);
             yanlisSesi = new SoundPlayer(Properties.Resources.yanlisSesi);
             timer = new System.Windows.Forms.Timer();
@@ -33,6 +34,22 @@ namespace CarpimTablosuSorucu
             number_keys = new Button[] { btn_0, btn_1, btn_2, btn_3, btn_4, btn_5, btn_6, btn_7, btn_8, btn_9 };
             bind_btn_clicks(); // rakam tuþlarýný tek bir click event'ine baðlar.
             soru_olustur(); // iki label'da yeni soru gösterir.
+        }
+
+        /// <summary>
+        /// Eðer yoksa veritabaný oluþturur ve içine tablo ekler.
+        /// </summary>
+        private void VeritabaniKontrol()
+        {
+            // Mevcut veritabaný dosyasýnýn yolunu belirleyin
+            string dbPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "OgrenciVeritabani.db");
+
+            // Dosya var mý diye kontrol edin
+            if (!File.Exists(dbPath))
+            {
+                // Dosya yoksa veritabanýný oluþturun
+                OgrenciVeriTabani.VeritabaniOlustur();
+            }
         }
 
         // sayý butonlarýnýn click eventlerini tek bir click event metoduna baðlar
@@ -170,7 +187,7 @@ namespace CarpimTablosuSorucu
             Form_TurAyarla form_TurAyarla = new();
             form_TurAyarla.ShowDialog();
 
-            if (form_TurAyarla.islemIptalMi)
+            if (form_TurAyarla.kullaniciKapatma == true)
             {
                 MessageBox.Show("Yeni Tur BAÞLATILMADI!", "UYARI");
                 return;
@@ -191,7 +208,8 @@ namespace CarpimTablosuSorucu
                     Seri_Baslat_yanlislar(yanlislar: form_TurAyarla.ogrenciYanlislari);
                 }
                 else // ÖÐRENCÝNÝN YANLIÞLARI OLAN ÇARPAN LÝSTESÝ
-                {
+                {   
+                    label_adSoyad.Text = form_TurAyarla.secilenOgrenci;
                     Seri_Baslat_carpanListe(form_TurAyarla.carpanListesi);
                 }
 
@@ -231,8 +249,8 @@ namespace CarpimTablosuSorucu
         private void Seri_Baslat_yanlislar(string yanlislar)
         {
             sorular = SoruListesiOlustur_yanlislar(yanlislar);
-            MessageBox.Show("Yeni soru serisi oluþturuldu\n" +
-                "Sorulacak Çarpanlar -> " + sorular.ToString(), "BÝLGÝ");
+            MessageBox.Show("Yeni soru turu oluþturuldu\n" +
+                "Sorulacak Yanlýþlar -> " + string.Join(", ", sorular), "BÝLGÝ");
             list_yanlislar.Clear();
             toplam_soru_sayisi = sorular.Count;
             soru_bilgiEtiketleri_duzenle(toplam_soru_sayisi);
@@ -249,7 +267,20 @@ namespace CarpimTablosuSorucu
             string liste = "";
             foreach (int carpan in carpanListe)
             {
-                liste += Convert.ToString(carpan) + ",";
+                switch (carpan)
+                {
+                    case 1:
+                    case 2:
+                    case 3: 
+                    case 4:
+                    case 5:
+                    case 7:
+                    case 8:
+                        liste += Convert.ToString(carpan) +"'ler" + " ,"; break;
+                    case 6:
+                    case 9:
+                        liste += Convert.ToString(carpan) + "'lar" + " ,"; break;
+                } 
             }
             return liste;
         }
@@ -366,20 +397,27 @@ namespace CarpimTablosuSorucu
 
             foreach (string yanlis in yanlisListesi)
             {
-                sorular.Add(yanlis.Substring(0, 3));
+                sorular.Add(yanlis[..3]);
             }
-
 
             // Oluþturulan soru listesini döndür
             return sorular;
         }
 
+        // yanlýþlarý alýr ve birleþik string oluþturur.
         private string yanlislarStrOlustur(string[] yanlisListesi)
         {
             string yanlislarMetin = "";
             foreach (string yanlis in yanlisListesi)
             {
-                yanlislarMetin += "," + yanlis;
+                if (yanlis.Equals(yanlisListesi[0]))
+                {
+                    yanlislarMetin += yanlis;
+                }
+                else
+                {
+                    yanlislarMetin += "," + yanlis;
+                }
             }
             return yanlislarMetin;
         }
