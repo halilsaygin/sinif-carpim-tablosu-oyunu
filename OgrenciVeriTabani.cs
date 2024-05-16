@@ -114,6 +114,10 @@ namespace CarpimTablosuSorucu
             return adapter;
         }
 
+        /// <summary>
+        /// Tüm öğrenci isimlerini stirng dizi olarak döndürür.
+        /// </summary>
+        /// <returns>öğrenci isimlerini içeren string dizi</returns>
         public static string[] TumOgrenciIsimleriniGetir()
         {
             List<string> ogrenciIsimleri = new();
@@ -154,7 +158,7 @@ namespace CarpimTablosuSorucu
 
                 using (SQLiteCommand komut = new SQLiteCommand(sqlKomut, baglanti))
                 {
-                    var kayitSayisi = (long) komut.ExecuteScalar();
+                    var kayitSayisi = (long)komut.ExecuteScalar();
 
                     if (kayitSayisi > 0)
                     {
@@ -194,14 +198,7 @@ namespace CarpimTablosuSorucu
                     {
                         if (reader.Read()) // Bir sonraki kayda geç ve okunup okunmadığını kontrol et
                         {
-                            if (reader.IsDBNull(2)) // 3. sütun null ise
-                            {
-                                yanlisCevaplar = null; // Null ata
-                            }
-                            else
-                            {
-                                yanlisCevaplar = reader.GetString(2); // Veriyi al
-                            }
+                            yanlisCevaplar = reader.IsDBNull(0) ? null : reader.GetString(0);
                         }
                     }
                 }
