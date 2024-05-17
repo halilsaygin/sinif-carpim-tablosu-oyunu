@@ -192,7 +192,7 @@ namespace CarpimTablosuSorucu
                 MessageBox.Show("Yeni Tur BAÞLATILMADI!", "UYARI");
                 return;
             }
-         
+
             if (form_TurAyarla.modSecimi.Equals("serbest")) // serbest tur seçimi
             {
                 turModu = "serbest";
@@ -208,7 +208,7 @@ namespace CarpimTablosuSorucu
                     Seri_Baslat_yanlislar(yanlislar: form_TurAyarla.ogrenciYanlislari);
                 }
                 else // ÖÐRENCÝNÝN YANLIÞLARI OLAN ÇARPAN LÝSTESÝ
-                {   
+                {
                     label_adSoyad.Text = form_TurAyarla.secilenOgrenci;
                     Seri_Baslat_carpanListe(form_TurAyarla.carpanListesi);
                 }
@@ -271,16 +271,16 @@ namespace CarpimTablosuSorucu
                 {
                     case 1:
                     case 2:
-                    case 3: 
+                    case 3:
                     case 4:
                     case 5:
                     case 7:
                     case 8:
-                        liste += Convert.ToString(carpan) +"'ler" + " ,"; break;
+                        liste += Convert.ToString(carpan) + "'ler" + " ,"; break;
                     case 6:
                     case 9:
                         liste += Convert.ToString(carpan) + "'lar" + " ,"; break;
-                } 
+                }
             }
             return liste;
         }

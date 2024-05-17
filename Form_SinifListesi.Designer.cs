@@ -46,10 +46,9 @@
             // 
             label_yazi_adSoyad.AutoSize = true;
             label_yazi_adSoyad.Font = new Font("Outfit SemiBold", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            label_yazi_adSoyad.Location = new Point(16, 19);
-            label_yazi_adSoyad.Margin = new Padding(4, 0, 4, 0);
+            label_yazi_adSoyad.Location = new Point(13, 15);
             label_yazi_adSoyad.Name = "label_yazi_adSoyad";
-            label_yazi_adSoyad.Size = new Size(179, 25);
+            label_yazi_adSoyad.Size = new Size(139, 20);
             label_yazi_adSoyad.TabIndex = 2;
             label_yazi_adSoyad.Text = "Öğrenci Ad Soyad:";
             // 
@@ -57,29 +56,26 @@
             // 
             label_ogrenciNo.AutoSize = true;
             label_ogrenciNo.Font = new Font("Outfit SemiBold", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            label_ogrenciNo.Location = new Point(68, 62);
-            label_ogrenciNo.Margin = new Padding(4, 0, 4, 0);
+            label_ogrenciNo.Location = new Point(54, 50);
             label_ogrenciNo.Name = "label_ogrenciNo";
-            label_ogrenciNo.Size = new Size(121, 25);
+            label_ogrenciNo.Size = new Size(94, 20);
             label_ogrenciNo.TabIndex = 2;
             label_ogrenciNo.Text = "Öğrenci Nu:";
             // 
             // tbox_ogrenciAdSoyad
             // 
             tbox_ogrenciAdSoyad.Font = new Font("Outfit Medium", 11.999999F, FontStyle.Bold, GraphicsUnit.Point);
-            tbox_ogrenciAdSoyad.Location = new Point(209, 14);
-            tbox_ogrenciAdSoyad.Margin = new Padding(4);
+            tbox_ogrenciAdSoyad.Location = new Point(167, 11);
             tbox_ogrenciAdSoyad.Name = "tbox_ogrenciAdSoyad";
-            tbox_ogrenciAdSoyad.Size = new Size(272, 33);
+            tbox_ogrenciAdSoyad.Size = new Size(218, 28);
             tbox_ogrenciAdSoyad.TabIndex = 3;
             // 
             // tbox_ogrenciNo
             // 
             tbox_ogrenciNo.Font = new Font("Outfit Medium", 11.999999F, FontStyle.Bold, GraphicsUnit.Point);
-            tbox_ogrenciNo.Location = new Point(209, 58);
-            tbox_ogrenciNo.Margin = new Padding(4);
+            tbox_ogrenciNo.Location = new Point(167, 46);
             tbox_ogrenciNo.Name = "tbox_ogrenciNo";
-            tbox_ogrenciNo.Size = new Size(75, 33);
+            tbox_ogrenciNo.Size = new Size(61, 28);
             tbox_ogrenciNo.TabIndex = 3;
             // 
             // btn_ekle
@@ -88,10 +84,10 @@
             btn_ekle.Cursor = Cursors.Hand;
             btn_ekle.FlatStyle = FlatStyle.Flat;
             btn_ekle.Font = new Font("Outfit", 13.8F, FontStyle.Bold, GraphicsUnit.Point);
-            btn_ekle.Location = new Point(20, 18);
-            btn_ekle.Margin = new Padding(4, 2, 4, 2);
+            btn_ekle.Location = new Point(16, 14);
+            btn_ekle.Margin = new Padding(3, 2, 3, 2);
             btn_ekle.Name = "btn_ekle";
-            btn_ekle.Size = new Size(119, 51);
+            btn_ekle.Size = new Size(95, 41);
             btn_ekle.TabIndex = 5;
             btn_ekle.Text = "Ekle";
             btn_ekle.UseVisualStyleBackColor = false;
@@ -103,10 +99,10 @@
             btn_sil.Cursor = Cursors.Hand;
             btn_sil.FlatStyle = FlatStyle.Flat;
             btn_sil.Font = new Font("Outfit", 13.8F, FontStyle.Bold, GraphicsUnit.Point);
-            btn_sil.Location = new Point(175, 18);
-            btn_sil.Margin = new Padding(4, 2, 4, 2);
+            btn_sil.Location = new Point(140, 14);
+            btn_sil.Margin = new Padding(3, 2, 3, 2);
             btn_sil.Name = "btn_sil";
-            btn_sil.Size = new Size(119, 51);
+            btn_sil.Size = new Size(95, 41);
             btn_sil.TabIndex = 5;
             btn_sil.Text = "Sil";
             btn_sil.UseVisualStyleBackColor = false;
@@ -116,14 +112,14 @@
             // 
             datagvw_liste.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             datagvw_liste.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            datagvw_liste.Location = new Point(42, 241);
-            datagvw_liste.Margin = new Padding(4);
+            datagvw_liste.Location = new Point(34, 193);
             datagvw_liste.MultiSelect = false;
             datagvw_liste.Name = "datagvw_liste";
+            datagvw_liste.ReadOnly = true;
             datagvw_liste.RowHeadersWidth = 51;
             datagvw_liste.RowTemplate.Height = 25;
             datagvw_liste.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            datagvw_liste.Size = new Size(442, 326);
+            datagvw_liste.Size = new Size(354, 261);
             datagvw_liste.TabIndex = 6;
             datagvw_liste.CellContentClick += datagvw_liste_CellContentClick;
             // 
@@ -133,34 +129,31 @@
             panel1.Controls.Add(label_yazi_adSoyad);
             panel1.Controls.Add(label_ogrenciNo);
             panel1.Controls.Add(tbox_ogrenciNo);
-            panel1.Location = new Point(15, 15);
-            panel1.Margin = new Padding(4);
+            panel1.Location = new Point(12, 12);
             panel1.Name = "panel1";
-            panel1.Size = new Size(498, 109);
+            panel1.Size = new Size(398, 87);
             panel1.TabIndex = 7;
             // 
             // panel2
             // 
             panel2.Controls.Add(btn_sil);
             panel2.Controls.Add(btn_ekle);
-            panel2.Location = new Point(102, 136);
-            panel2.Margin = new Padding(4);
+            panel2.Location = new Point(82, 109);
             panel2.Name = "panel2";
-            panel2.Size = new Size(324, 88);
+            panel2.Size = new Size(259, 70);
             panel2.TabIndex = 8;
             // 
             // Form_SinifListesi
             // 
-            AutoScaleDimensions = new SizeF(120F, 120F);
+            AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(527, 593);
+            ClientSize = new Size(423, 481);
             Controls.Add(panel2);
             Controls.Add(panel1);
             Controls.Add(datagvw_liste);
             FormBorderStyle = FormBorderStyle.FixedDialog;
-            Margin = new Padding(4);
-            MaximumSize = new Size(545, 640);
-            MinimumSize = new Size(545, 640);
+            MaximumSize = new Size(439, 520);
+            MinimumSize = new Size(439, 520);
             Name = "Form_SinifListesi";
             ShowIcon = false;
             StartPosition = FormStartPosition.CenterParent;

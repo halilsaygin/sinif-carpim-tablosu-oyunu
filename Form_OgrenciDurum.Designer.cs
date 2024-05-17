@@ -37,27 +37,29 @@
             listbx_eksikCarpanlar = new ListBox();
             panel1 = new Panel();
             panel2 = new Panel();
+            panel3 = new Panel();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
+            panel3.SuspendLayout();
             SuspendLayout();
             // 
             // label_yazi_adSoyad
             // 
+            label_yazi_adSoyad.AutoSize = true;
             label_yazi_adSoyad.Font = new Font("Outfit SemiBold", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            label_yazi_adSoyad.Location = new Point(6, 13);
-            label_yazi_adSoyad.Margin = new Padding(2, 0, 2, 0);
+            label_yazi_adSoyad.Location = new Point(7, 13);
             label_yazi_adSoyad.Name = "label_yazi_adSoyad";
             label_yazi_adSoyad.Size = new Size(139, 20);
             label_yazi_adSoyad.TabIndex = 3;
             label_yazi_adSoyad.Text = "Öğrenci Ad Soyad:";
+            label_yazi_adSoyad.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // cmbx_adSoyad
             // 
             cmbx_adSoyad.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             cmbx_adSoyad.FormattingEnabled = true;
             cmbx_adSoyad.Items.AddRange(new object[] { "Seçin" });
-            cmbx_adSoyad.Location = new Point(159, 9);
-            cmbx_adSoyad.Margin = new Padding(2, 3, 2, 3);
+            cmbx_adSoyad.Location = new Point(154, 9);
             cmbx_adSoyad.Name = "cmbx_adSoyad";
             cmbx_adSoyad.Size = new Size(251, 29);
             cmbx_adSoyad.TabIndex = 4;
@@ -66,14 +68,15 @@
             // 
             // btn_bilgiGetir
             // 
+            btn_bilgiGetir.AutoSize = true;
             btn_bilgiGetir.BackColor = Color.FromArgb(192, 255, 255);
             btn_bilgiGetir.Cursor = Cursors.Hand;
             btn_bilgiGetir.FlatStyle = FlatStyle.Flat;
-            btn_bilgiGetir.Font = new Font("Outfit", 13.8F, FontStyle.Bold, GraphicsUnit.Point);
-            btn_bilgiGetir.Location = new Point(138, 56);
+            btn_bilgiGetir.Font = new Font("Outfit", 14.2499981F, FontStyle.Bold, GraphicsUnit.Point);
+            btn_bilgiGetir.Location = new Point(127, 60);
             btn_bilgiGetir.Margin = new Padding(2);
             btn_bilgiGetir.Name = "btn_bilgiGetir";
-            btn_bilgiGetir.Size = new Size(138, 44);
+            btn_bilgiGetir.Size = new Size(172, 44);
             btn_bilgiGetir.TabIndex = 6;
             btn_bilgiGetir.Text = "Bilgileri Getir";
             btn_bilgiGetir.UseVisualStyleBackColor = false;
@@ -139,14 +142,22 @@
             // 
             // panel2
             // 
+            panel2.Controls.Add(panel3);
             panel2.Controls.Add(btn_bilgiGetir);
-            panel2.Controls.Add(label_yazi_adSoyad);
-            panel2.Controls.Add(cmbx_adSoyad);
             panel2.Location = new Point(11, 13);
             panel2.Margin = new Padding(2, 3, 2, 3);
             panel2.Name = "panel2";
             panel2.Size = new Size(420, 114);
             panel2.TabIndex = 9;
+            // 
+            // panel3
+            // 
+            panel3.Controls.Add(cmbx_adSoyad);
+            panel3.Controls.Add(label_yazi_adSoyad);
+            panel3.Location = new Point(3, 3);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(414, 48);
+            panel3.TabIndex = 7;
             // 
             // Form_OgrenciDurum
             // 
@@ -165,6 +176,9 @@
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
+            panel2.PerformLayout();
+            panel3.ResumeLayout(false);
+            panel3.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -179,5 +193,6 @@
         private ListBox listbx_eksikCarpanlar;
         private Panel panel1;
         private Panel panel2;
+        private Panel panel3;
     }
 }
