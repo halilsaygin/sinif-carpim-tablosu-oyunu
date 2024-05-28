@@ -35,47 +35,49 @@
             btn_ekle = new Button();
             btn_sil = new Button();
             datagvw_liste = new DataGridView();
-            panel1 = new Panel();
             panel2 = new Panel();
+            flowLayoutPanel1 = new FlowLayoutPanel();
             ((System.ComponentModel.ISupportInitialize)datagvw_liste).BeginInit();
-            panel1.SuspendLayout();
             panel2.SuspendLayout();
+            flowLayoutPanel1.SuspendLayout();
             SuspendLayout();
             // 
             // label_yazi_adSoyad
             // 
-            label_yazi_adSoyad.AutoSize = true;
-            label_yazi_adSoyad.Font = new Font("Outfit SemiBold", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            label_yazi_adSoyad.Location = new Point(13, 15);
+            label_yazi_adSoyad.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            label_yazi_adSoyad.Location = new Point(6, 9);
+            label_yazi_adSoyad.Margin = new Padding(3, 6, 3, 3);
             label_yazi_adSoyad.Name = "label_yazi_adSoyad";
-            label_yazi_adSoyad.Size = new Size(139, 20);
+            label_yazi_adSoyad.Size = new Size(170, 20);
             label_yazi_adSoyad.TabIndex = 2;
             label_yazi_adSoyad.Text = "Öğrenci Ad Soyad:";
+            label_yazi_adSoyad.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label_ogrenciNo
             // 
-            label_ogrenciNo.AutoSize = true;
-            label_ogrenciNo.Font = new Font("Outfit SemiBold", 12F, FontStyle.Bold, GraphicsUnit.Point);
-            label_ogrenciNo.Location = new Point(54, 50);
+            label_ogrenciNo.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            label_ogrenciNo.Location = new Point(6, 41);
+            label_ogrenciNo.Margin = new Padding(3, 6, 3, 0);
             label_ogrenciNo.Name = "label_ogrenciNo";
-            label_ogrenciNo.Size = new Size(94, 20);
+            label_ogrenciNo.Size = new Size(170, 20);
             label_ogrenciNo.TabIndex = 2;
             label_ogrenciNo.Text = "Öğrenci Nu:";
+            label_ogrenciNo.TextAlign = ContentAlignment.MiddleRight;
             // 
             // tbox_ogrenciAdSoyad
             // 
-            tbox_ogrenciAdSoyad.Font = new Font("Outfit Medium", 11.999999F, FontStyle.Bold, GraphicsUnit.Point);
-            tbox_ogrenciAdSoyad.Location = new Point(167, 11);
+            tbox_ogrenciAdSoyad.Font = new Font("Microsoft Sans Serif", 11.999999F, FontStyle.Bold, GraphicsUnit.Point);
+            tbox_ogrenciAdSoyad.Location = new Point(182, 6);
             tbox_ogrenciAdSoyad.Name = "tbox_ogrenciAdSoyad";
-            tbox_ogrenciAdSoyad.Size = new Size(218, 28);
+            tbox_ogrenciAdSoyad.Size = new Size(218, 26);
             tbox_ogrenciAdSoyad.TabIndex = 3;
             // 
             // tbox_ogrenciNo
             // 
-            tbox_ogrenciNo.Font = new Font("Outfit Medium", 11.999999F, FontStyle.Bold, GraphicsUnit.Point);
-            tbox_ogrenciNo.Location = new Point(167, 46);
+            tbox_ogrenciNo.Font = new Font("Microsoft Sans Serif", 11.999999F, FontStyle.Bold, GraphicsUnit.Point);
+            tbox_ogrenciNo.Location = new Point(182, 38);
             tbox_ogrenciNo.Name = "tbox_ogrenciNo";
-            tbox_ogrenciNo.Size = new Size(61, 28);
+            tbox_ogrenciNo.Size = new Size(61, 26);
             tbox_ogrenciNo.TabIndex = 3;
             // 
             // btn_ekle
@@ -83,7 +85,7 @@
             btn_ekle.BackColor = Color.FromArgb(192, 255, 192);
             btn_ekle.Cursor = Cursors.Hand;
             btn_ekle.FlatStyle = FlatStyle.Flat;
-            btn_ekle.Font = new Font("Outfit", 13.8F, FontStyle.Bold, GraphicsUnit.Point);
+            btn_ekle.Font = new Font("Microsoft Sans Serif", 13.8F, FontStyle.Bold, GraphicsUnit.Point);
             btn_ekle.Location = new Point(16, 14);
             btn_ekle.Margin = new Padding(3, 2, 3, 2);
             btn_ekle.Name = "btn_ekle";
@@ -98,7 +100,7 @@
             btn_sil.BackColor = Color.FromArgb(255, 192, 192);
             btn_sil.Cursor = Cursors.Hand;
             btn_sil.FlatStyle = FlatStyle.Flat;
-            btn_sil.Font = new Font("Outfit", 13.8F, FontStyle.Bold, GraphicsUnit.Point);
+            btn_sil.Font = new Font("Microsoft Sans Serif", 13.8F, FontStyle.Bold, GraphicsUnit.Point);
             btn_sil.Location = new Point(140, 14);
             btn_sil.Margin = new Padding(3, 2, 3, 2);
             btn_sil.Name = "btn_sil";
@@ -112,7 +114,7 @@
             // 
             datagvw_liste.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             datagvw_liste.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            datagvw_liste.Location = new Point(34, 193);
+            datagvw_liste.Location = new Point(47, 192);
             datagvw_liste.MultiSelect = false;
             datagvw_liste.Name = "datagvw_liste";
             datagvw_liste.ReadOnly = true;
@@ -123,47 +125,49 @@
             datagvw_liste.TabIndex = 6;
             datagvw_liste.CellContentClick += datagvw_liste_CellContentClick;
             // 
-            // panel1
-            // 
-            panel1.BorderStyle = BorderStyle.FixedSingle;
-            panel1.Controls.Add(tbox_ogrenciAdSoyad);
-            panel1.Controls.Add(label_yazi_adSoyad);
-            panel1.Controls.Add(label_ogrenciNo);
-            panel1.Controls.Add(tbox_ogrenciNo);
-            panel1.Location = new Point(12, 12);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(398, 87);
-            panel1.TabIndex = 7;
-            // 
             // panel2
             // 
             panel2.BorderStyle = BorderStyle.FixedSingle;
             panel2.Controls.Add(btn_sil);
             panel2.Controls.Add(btn_ekle);
-            panel2.Location = new Point(82, 109);
+            panel2.Location = new Point(95, 104);
             panel2.Name = "panel2";
             panel2.Size = new Size(259, 70);
             panel2.TabIndex = 8;
+            // 
+            // flowLayoutPanel1
+            // 
+            flowLayoutPanel1.BackgroundImageLayout = ImageLayout.None;
+            flowLayoutPanel1.BorderStyle = BorderStyle.FixedSingle;
+            flowLayoutPanel1.Controls.Add(label_yazi_adSoyad);
+            flowLayoutPanel1.Controls.Add(tbox_ogrenciAdSoyad);
+            flowLayoutPanel1.Controls.Add(label_ogrenciNo);
+            flowLayoutPanel1.Controls.Add(tbox_ogrenciNo);
+            flowLayoutPanel1.Location = new Point(20, 12);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Padding = new Padding(3);
+            flowLayoutPanel1.Size = new Size(409, 74);
+            flowLayoutPanel1.TabIndex = 9;
             // 
             // Form_SinifListesi
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(423, 481);
+            ClientSize = new Size(449, 481);
+            Controls.Add(flowLayoutPanel1);
             Controls.Add(panel2);
-            Controls.Add(panel1);
             Controls.Add(datagvw_liste);
             FormBorderStyle = FormBorderStyle.FixedDialog;
-            MaximumSize = new Size(439, 520);
-            MinimumSize = new Size(439, 520);
+            MaximumSize = new Size(465, 520);
+            MinimumSize = new Size(465, 520);
             Name = "Form_SinifListesi";
             ShowIcon = false;
             StartPosition = FormStartPosition.CenterParent;
             Text = "Sınıf Listesi";
             ((System.ComponentModel.ISupportInitialize)datagvw_liste).EndInit();
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
             panel2.ResumeLayout(false);
+            flowLayoutPanel1.ResumeLayout(false);
+            flowLayoutPanel1.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -176,7 +180,7 @@
         private Button btn_ekle;
         private Button btn_sil;
         private DataGridView datagvw_liste;
-        private Panel panel1;
         private Panel panel2;
+        private FlowLayoutPanel flowLayoutPanel1;
     }
 }
