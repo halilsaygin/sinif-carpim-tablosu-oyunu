@@ -16,7 +16,7 @@
         /// </summary>
         private void OgrenciAdSoyadComboDoldur()
         {
-            if (OgrenciVeriTabani.VeriTabaniBosMu()) { MessageBox.Show("Hiç Öğrenci Yok Önce Öğrenci Ekleyin.", "UYARI"); return; }
+            if (OgrenciVeriTabani.VeriTabaniBosMu()) { MessageBox.Show("Hiç Öğrenci Yok Önce Öğrenci Ekleyin.\nAçılacak pencereyi kapatın ve menü çubuğunda Sınıf > Sınıf Listesi yolunu takip edin", "UYARI"); return; }
             ogrenciAdlari = OgrenciVeriTabani.TumOgrenciIsimleriniGetir();
             cmbx_adSoyad.Items.Clear();
             cmbx_adSoyad.Items.AddRange(ogrenciAdlari);

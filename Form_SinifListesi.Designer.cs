@@ -125,6 +125,7 @@
             // 
             // panel1
             // 
+            panel1.BorderStyle = BorderStyle.FixedSingle;
             panel1.Controls.Add(tbox_ogrenciAdSoyad);
             panel1.Controls.Add(label_yazi_adSoyad);
             panel1.Controls.Add(label_ogrenciNo);
@@ -136,6 +137,7 @@
             // 
             // panel2
             // 
+            panel2.BorderStyle = BorderStyle.FixedSingle;
             panel2.Controls.Add(btn_sil);
             panel2.Controls.Add(btn_ekle);
             panel2.Location = new Point(82, 109);

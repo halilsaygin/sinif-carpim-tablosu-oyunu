@@ -130,6 +130,7 @@
             // 
             // panel1
             // 
+            panel1.BorderStyle = BorderStyle.FixedSingle;
             panel1.Controls.Add(listbx_eksikCarpanlar);
             panel1.Controls.Add(label_yazi_yanlislar);
             panel1.Controls.Add(listbx_yanlislar);
@@ -142,6 +143,7 @@
             // 
             // panel2
             // 
+            panel2.BorderStyle = BorderStyle.FixedSingle;
             panel2.Controls.Add(panel3);
             panel2.Controls.Add(btn_bilgiGetir);
             panel2.Location = new Point(11, 13);

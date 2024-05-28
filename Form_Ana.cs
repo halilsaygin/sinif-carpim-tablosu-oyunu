@@ -63,6 +63,18 @@ namespace CarpimTablosuSorucu
 
         #region Click Events
 
+        private void Form_Ana_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (Char.IsDigit(e.KeyChar)) // Basýlan tuþ bir rakam tuþuysa
+            {
+                int buttonIndex = e.KeyChar - '0'; // Rakam düðmesinin dizinini al
+                if (buttonIndex >= 0 && buttonIndex < number_keys.Length)
+                {
+                    number_keys[buttonIndex].PerformClick(); // Düðmeye týkla
+                }
+            }
+        }
+
         /// Bu metod, basýlan tuþun numarasýný tbox_sonuc_girdi kutusuna yazar.
         private void btn_Click(object sender, EventArgs e)
         {
@@ -84,6 +96,7 @@ namespace CarpimTablosuSorucu
                 case "8": tbox_sonuc_girdi.Text += "8"; break;
                 case "9": tbox_sonuc_girdi.Text += "9"; break;
             }
+            btn_kontrol.Focus();
         }
 
         /// Bu metod, tbox_sonuc_girdi kutusunun içini temizler 
@@ -139,6 +152,7 @@ namespace CarpimTablosuSorucu
             yazdir_basariYuzdesi(dogru_sayisi, toplam_soru_sayisi);
             tbox_sonuc_girdi.Text = "";
             if (sorular.Count != 0) soru_olustur(); else MessageBox.Show("Tüm Sorular Soruldu!", "BÝTTÝ");
+            tbox_sonuc_girdi.Focus();
         }
 
         // listview içidneki veriler veritanýna kaydedilir.
@@ -178,6 +192,7 @@ namespace CarpimTablosuSorucu
             {
                 MessageBox.Show("Serbest turda öðrenci yanlýþlarý kaydedilemez!", "UYARI");
             }
+            tbox_sonuc_girdi.Focus();
 
         }
 
@@ -196,6 +211,7 @@ namespace CarpimTablosuSorucu
             if (form_TurAyarla.modSecimi.Equals("serbest")) // serbest tur seçimi
             {
                 turModu = "serbest";
+                label_adSoyad.Text = "Serbest Tur";
                 Seri_Baslat_carpanListe(form_TurAyarla.carpanListesi);
             }
             else // ogrenci seçimi
@@ -462,6 +478,13 @@ namespace CarpimTablosuSorucu
             label_basariYuzdesi.Text = Convert.ToString(basariYuzdesi);
         }
 
-
+        private void Form_Ana_KeyDown(object sender, KeyEventArgs e)
+        {
+            tbox_sonuc_girdi.Focus();
+            if (e.KeyCode == Keys.Enter)
+            {
+                btn_kontrol.PerformClick(); // Týklanmasýný istediðiniz butonun adýný deðiþtirin
+            }
+        }
     }
 }

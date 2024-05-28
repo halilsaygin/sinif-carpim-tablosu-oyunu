@@ -242,7 +242,7 @@
             TemizleComboboxlari();
             modSecimi = modlar[1]; // öğrenci bazlı mod ayarlandı.
             cmbx_ogrenciSec.Visible = true;
-            if (OgrenciVeriTabani.VeriTabaniBosMu()) { MessageBox.Show("Hiç Öğrenci Yok Önce Öğrenci Ekleyin.", "UYARI"); return; }
+            if (OgrenciVeriTabani.VeriTabaniBosMu()) { MessageBox.Show("Hiç Öğrenci Yok Önce Öğrenci Ekleyin.\nBu formu kapatın ve menü çubuğunda Sınıf > Sınıf Listesi yolunu takip edin", "UYARI"); return; }
             string[] ogrenciAdlari = OgrenciVeriTabani.TumOgrenciIsimleriniGetir();
             cmbx_ogrenciSec.Items.Clear();
             cmbx_ogrenciSec.Items.AddRange(ogrenciAdlari);

@@ -117,6 +117,7 @@ namespace CarpimTablosuSorucu
             btn_yanlisKayit.Name = "btn_yanlisKayit";
             btn_yanlisKayit.Size = new Size(38, 38);
             btn_yanlisKayit.TabIndex = 0;
+            btn_yanlisKayit.TabStop = false;
             btn_yanlisKayit.UseVisualStyleBackColor = true;
             btn_yanlisKayit.Click += btn_yanlisKayit_Click;
             // 
@@ -639,6 +640,7 @@ namespace CarpimTablosuSorucu
             // 
             // Form_Ana
             // 
+            AcceptButton = btn_kontrol;
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(787, 507);
