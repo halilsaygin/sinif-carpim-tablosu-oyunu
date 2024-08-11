@@ -250,7 +250,7 @@
 
         private void cmbx_birincilSecenek_SelectedIndexChanged(object sender, EventArgs e)
         {
-            String secilen = cmbx_birincilSecenek.SelectedItem.ToString();
+            string secilen = cmbx_birincilSecenek.SelectedItem.ToString();
 
             if (secilen.Equals("Tüm Tablo Sor"))
             {

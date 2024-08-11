@@ -207,6 +207,11 @@ namespace CarpimTablosuSorucu
             return yanlisCevaplar;
         }
 
+        /// <summary>
+        /// Aldığı öğrenci no ile yeni yanlışlar stringini günceller. 
+        /// </summary>
+        /// <param name="ogrenciNo">güncellenecek öğrenci no</param>
+        /// <param name="yanlislar">yeni-güncel yanlışlar</param>
         public static void YanlisCevaplariKaydet(int ogrenciNo, string yanlislar)
         {
             // Veritabanı bağlantısını aç

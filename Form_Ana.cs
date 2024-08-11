@@ -266,7 +266,7 @@ namespace CarpimTablosuSorucu
         {
             sorular = SoruListesiOlustur_yanlislar(yanlislar);
             MessageBox.Show("Yeni soru turu oluþturuldu\n" +
-                "Sorulacak Yanlýþlar -> " + string.Join(", ", sorular), "BÝLGÝ");
+                "Sorulacak Yanlýþlar -> " + string.Join(", ", sorular), "BÝLGÝ", MessageBoxButtons.OK, MessageBoxIcon.Information);
             list_yanlislar.Clear();
             toplam_soru_sayisi = sorular.Count;
             soru_bilgiEtiketleri_duzenle(toplam_soru_sayisi);
@@ -406,36 +406,13 @@ namespace CarpimTablosuSorucu
         //Aldýðý yanlýþlara göre soru listesi oluþturur.
         private List<string> SoruListesiOlustur_yanlislar(string yanlislar)
         {
-            // Sorularý saklamak için bir liste oluþtur
-            List<string> sorular = new List<string>();
-
-            string[] yanlisListesi = yanlislar.Split(",");
-
-            foreach (string yanlis in yanlisListesi)
-            {
-                sorular.Add(yanlis[..3]);
-            }
-
-            // Oluþturulan soru listesini döndür
-            return sorular;
+            return YanlislarListesiAyarla.StringdenListeOlustur(yanlislar,false);
         }
 
         // yanlýþlarý alýr ve birleþik string oluþturur.
         private string yanlislarStrOlustur(string[] yanlisListesi)
         {
-            string yanlislarMetin = "";
-            foreach (string yanlis in yanlisListesi)
-            {
-                if (yanlis.Equals(yanlisListesi[0]))
-                {
-                    yanlislarMetin += yanlis;
-                }
-                else
-                {
-                    yanlislarMetin += "," + yanlis;
-                }
-            }
-            return yanlislarMetin;
+           return YanlislarListesiAyarla.ArraydenStringOlustur(yanlisListesi);
         }
 
         private void timer_Tick(object sender, EventArgs e)

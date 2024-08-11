@@ -38,9 +38,15 @@
             panel1 = new Panel();
             panel2 = new Panel();
             flowLayoutPanel1 = new FlowLayoutPanel();
+            grpbx_yanlisEkle = new GroupBox();
+            btn_yanlisEkle = new Button();
+            tbx_yanlisEkle = new TextBox();
+            pbox_info = new PictureBox();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             flowLayoutPanel1.SuspendLayout();
+            grpbx_yanlisEkle.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pbox_info).BeginInit();
             SuspendLayout();
             // 
             // label_yazi_adSoyad
@@ -76,7 +82,7 @@
             btn_bilgiGetir.Location = new Point(127, 58);
             btn_bilgiGetir.Margin = new Padding(2);
             btn_bilgiGetir.Name = "btn_bilgiGetir";
-            btn_bilgiGetir.Size = new Size(172, 44);
+            btn_bilgiGetir.Size = new Size(180, 44);
             btn_bilgiGetir.TabIndex = 6;
             btn_bilgiGetir.Text = "Bilgileri Getir";
             btn_bilgiGetir.UseVisualStyleBackColor = false;
@@ -158,22 +164,70 @@
             flowLayoutPanel1.Controls.Add(cmbx_adSoyad);
             flowLayoutPanel1.Location = new Point(3, 3);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Padding = new Padding(5);
+            flowLayoutPanel1.Padding = new Padding(5, 5, 5, 5);
             flowLayoutPanel1.Size = new Size(449, 44);
             flowLayoutPanel1.TabIndex = 10;
+            // 
+            // grpbx_yanlisEkle
+            // 
+            grpbx_yanlisEkle.Controls.Add(btn_yanlisEkle);
+            grpbx_yanlisEkle.Controls.Add(tbx_yanlisEkle);
+            grpbx_yanlisEkle.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point);
+            grpbx_yanlisEkle.Location = new Point(11, 435);
+            grpbx_yanlisEkle.Margin = new Padding(2, 2, 2, 2);
+            grpbx_yanlisEkle.Name = "grpbx_yanlisEkle";
+            grpbx_yanlisEkle.Padding = new Padding(2, 2, 2, 2);
+            grpbx_yanlisEkle.Size = new Size(453, 78);
+            grpbx_yanlisEkle.TabIndex = 10;
+            grpbx_yanlisEkle.TabStop = false;
+            grpbx_yanlisEkle.Text = "Yanlış Ekle";
+            // 
+            // btn_yanlisEkle
+            // 
+            btn_yanlisEkle.Location = new Point(345, 26);
+            btn_yanlisEkle.Margin = new Padding(2, 2, 2, 2);
+            btn_yanlisEkle.Name = "btn_yanlisEkle";
+            btn_yanlisEkle.Size = new Size(90, 31);
+            btn_yanlisEkle.TabIndex = 1;
+            btn_yanlisEkle.Text = "Ekle";
+            btn_yanlisEkle.UseVisualStyleBackColor = true;
+            btn_yanlisEkle.Click += btn_yanlisEkle_Click;
+            // 
+            // tbx_yanlisEkle
+            // 
+            tbx_yanlisEkle.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point);
+            tbx_yanlisEkle.Location = new Point(12, 29);
+            tbx_yanlisEkle.Margin = new Padding(2, 2, 2, 2);
+            tbx_yanlisEkle.Name = "tbx_yanlisEkle";
+            tbx_yanlisEkle.PlaceholderText = "8x7,9x8=64,9x6,7x6=45, ...";
+            tbx_yanlisEkle.Size = new Size(318, 29);
+            tbx_yanlisEkle.TabIndex = 0;
+            // 
+            // pbox_info
+            // 
+            pbox_info.Image = Properties.Resources.info;
+            pbox_info.Location = new Point(426, 408);
+            pbox_info.Margin = new Padding(2, 2, 2, 2);
+            pbox_info.Name = "pbox_info";
+            pbox_info.Size = new Size(33, 30);
+            pbox_info.SizeMode = PictureBoxSizeMode.Zoom;
+            pbox_info.TabIndex = 11;
+            pbox_info.TabStop = false;
+            pbox_info.Click += pbox_info_Click;
             // 
             // Form_OgrenciDurum
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             AutoSize = true;
-            ClientSize = new Size(478, 441);
+            ClientSize = new Size(478, 534);
+            Controls.Add(pbox_info);
+            Controls.Add(grpbx_yanlisEkle);
             Controls.Add(panel2);
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             Margin = new Padding(2, 3, 2, 3);
-            MaximumSize = new Size(494, 480);
-            MinimumSize = new Size(494, 480);
+            MinimumSize = new Size(494, 478);
             Name = "Form_OgrenciDurum";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Öğrenci Durumu Bilgileri";
@@ -182,6 +236,9 @@
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
             flowLayoutPanel1.ResumeLayout(false);
+            grpbx_yanlisEkle.ResumeLayout(false);
+            grpbx_yanlisEkle.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pbox_info).EndInit();
             ResumeLayout(false);
         }
 
@@ -197,5 +254,9 @@
         private Panel panel1;
         private Panel panel2;
         private FlowLayoutPanel flowLayoutPanel1;
+        private GroupBox grpbx_yanlisEkle;
+        private TextBox tbx_yanlisEkle;
+        private Button btn_yanlisEkle;
+        private PictureBox pbox_info;
     }
 }
