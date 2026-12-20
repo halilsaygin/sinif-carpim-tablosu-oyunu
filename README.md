@@ -1,10 +1,10 @@
-# Çarpım Tablosu Sorucu
+# Sınıf Çarpım Tablosu Oyunu
 
-Öğrencilerin çarpım tablosunda pratik yapmasını ve eksikliklerini gidermesini sağlayan eğitim amaçlı bir Windows Forms uygulaması.
+Öğrencilerin çarpım tablosunda pratik yapmasını ve eksikliklerini gidermesini sağlayan, **Pardus ETAP (Etkileşimli Tahta)** ve Linux masaüstü için **PyGTK4** ile geliştirilmiş eğitim uygulaması.
 
 ## 📋 Genel Bakış
 
-Çarpım Tablosu Sorucu, öğrencilerin çarpım tablosunu öğrenmelerine ve eksik oldukları konularda pratik yapmalarına yardımcı olan interaktif bir eğitim yazılımıdır. Uygulama, öğretmenlerin öğrenci performansını takip etmesine ve öğrencilerin yanlış yaptıkları soruları tekrar çalışmasına olanak tanır.
+**Sınıf Çarpım Tablosu Oyunu (v2.0.0)**, öğrencilerin çarpım tablosunu öğrenmelerine ve eksik oldukları konularda pratik yapmalarına yardımcı olan interaktif bir eğitim yazılımıdır. Uygulama, öğretmenlerin öğrenci performansını takip etmesine ve öğrencilerin yanlış yaptıkları soruları tekrar çalışmasına olanak tanır.
 
 ## ✨ Özellikler
 
@@ -15,164 +15,78 @@
   - **Öğrenci Modu:** Öğrenci bazlı takip ve yanlış analizi
 
 - **Esnek Soru Seçenekleri:**
-  - Tüm çarpım tablosu (0-9 veya 1-9)
-  - Belirli aralıklar (1-4, 5-9)
-  - Özel çarpan seçimi
-  - Sadece yanlış yapılan soruları tekrar çalışma
-  - Yanlış yapılan çarpanların tüm kombinasyonlarını çalışma
+  - Tüm çarpım tablosu (`0'lardan 9'lara` veya `1'lerden 9'lara`)
+  - Belirli aralıklar (`1'lerden 4'lere`, `5'lerden 9'lara`)
+  - Özel çarpan seçimi (`0'lar` - `9'lar` arası istenen çarpanlar)
+  - Sadece yanlış yapılan soruları tekrar çalışma (`Yanlışları Sor`)
+  - Yanlış yapılan çarpanların tüm kombinasyonlarını çalışma (`Yanlışları İçeren Çarpan Listelerini Sor`)
 
 - **Gerçek Zamanlı Geri Bildirim:**
-  - Görsel ve sesli doğru/yanlış bildirimleri
+  - Görsel (tepki yüzleri) ve sesli doğru/yanlış bildirimleri
   - Anlık başarı yüzdesi hesaplama
   - Doğru ve yanlış sayısı takibi
   - Cevaplanan/toplam soru gösterimi
 
 - **Öğrenci Yönetimi:**
-  - Öğrenci ekleme/silme
+  - Öğrenci ekleme ve silme (`Sınıf > Sınıf Listesi`)
   - Öğrenci bazlı yanlış kayıtları
-  - Öğrenci durum raporları
-  - Manuel yanlış ekleme (öğretmen tarafından)
+  - Öğrenci durum raporları (`Sınıf > Öğrenci Durum`: yanlışlar ve kaçları bilmediği)
+  - Öğretmen tarafından dışarıdan manuel yanlış ekleme (`8x7,9x8=64` vb.)
 
-- **Kullanıcı Dostu Arayüz:**
-  - Ekran klavyesi ile sayı girişi
-  - Fiziksel klavye desteği
-  - Enter tuşu ile hızlı cevap kontrolü
+- **Pardus ETAP ve Akıllı Tahta Uyumlu Arayüz:**
+  - Dokunmatik ekran uyumlu ekran klavyesi ile sayı girişi
+  - Fiziksel klavye ve Numpad desteği (`Enter` ile hızlı cevap kontrolü)
   - Tepki yüzleri ile eğlenceli geri bildirim
 
 ### Teknik Özellikler
 
-- SQLite veritabanı ile veri saklama
-- Ses efektleri (doğru/yanlış cevap sesleri)
-- Otomatik veritabanı oluşturma
-- Yanlış cevap analizi ve raporlama
-- Çarpan listesi özelleştirme
+- **Framework / UI:** Python 3 & PyGTK4 (`gi.repository.Gtk` 4.0)
+- **Veritabanı:** SQLite3 (`~/.local/share/sinif-carpim-tablosu-oyunu/OgrenciVeriTabani.db`)
+- **Paketleme:** Debian / Pardus `.deb` paketi (`v2.0.0`)
+
+## 📁 Proje Yapısı
+
+```text
+sinif-carpim-tablosu-oyunu/
+├── main.py                           # Uygulama giriş noktası (Gtk.Application)
+├── data/
+│   └── ogrenci_veritabani.py         # SQLite veritabanı işlemleri (OgrenciVeriTabani)
+├── ui/
+│   ├── style.css                     # Pardus ETAP uyumlu GTK4 CSS stilleri
+│   ├── dialogs.py                    # Modal mesaj/uyarı diyaloğu yardımcısı
+│   ├── form_ana.py                   # Ana uygulama penceresi
+│   ├── form_tur_ayarla.py            # Yeni tur ve soru serisi seçenekleri
+│   ├── carpan_listesi_ayarla.py      # Özel çarpan seçimi penceresi
+│   ├── form_sinif_listesi.py         # Sınıf listesi (öğrenci ekleme/silme)
+│   └── form_ogrenci_durum.py         # Öğrenci durum raporu ve yanlış ekleme
+├── utils/
+│   ├── paths.py                      # Kaynak ve XDG veritabanı dosya yolu yardımcıları
+│   ├── ses_oynatici.py               # Ses efektleri oynatıcı
+│   └── yanlislar_listesi_ayarla.py   # Yanlış cevap yönetimi ve birleştirme
+├── Resources/                        # Ses ve görsel kaynaklar
+├── debian/                           # Debian / Pardus .deb paketleme yapılandırması
+├── packaging/                        # /usr/bin başlatıcı betiği
+├── sinif-carpim-tablosu-oyunu.desktop # Masaüstü başlatıcı dosyası
+├── build_deb.sh                      # .deb paket oluşturma betiği
+└── run_app.md                        # Win11 WSL ve Linux çalıştırma kılavuzu
+```
 
 ## 🚀 Kurulum ve Çalıştırma
 
-### Gereksinimler
+Detaylı Windows 11 (WSL) ve Linux (Pardus / Debian / Ubuntu) çalıştırma ve `.deb` paketleme komutları için **[run_app.md](run_app.md)** dosyasına bakabilirsiniz.
 
-- Windows işletim sistemi
-- .NET 6.0 Runtime veya üzeri
+Hızlı başlangıç:
 
-### Kullanıcılar İçin
-
-1. Uygulamanın yayınlanmış sürümünü indirin
-2. `CarpimTablosuSorucu.exe` dosyasını çalıştırın
-3. İlk çalıştırmada veritabanı otomatik olarak oluşturulacaktır
-
-### Geliştiriciler İçin
-
-#### Gerekli Araçlar
-
-- Visual Studio 2022 veya üzeri
-- .NET 6.0 SDK
-- Windows Forms geliştirme araçları
-
-#### Projeyi Çalıştırma
-
-1. Projeyi klonlayın:
 ```bash
-git clone <repository-url>
-cd CarpimTablosuSorucu
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+python main.py
 ```
 
-2. Bağımlılıkları yükleyin:
-```bash
-dotnet restore
-```
+## 📦 Debian / Pardus Paket Bilgileri
 
-3. Projeyi derleyin:
-```bash
-dotnet build
-```
-
-4. Uygulamayı çalıştırın:
-```bash
-dotnet run
-```
-
-#### Proje Yapısı
-
-```
-CarpimTablosuSorucu/
-├── Forms/                           # Tüm form dosyaları
-│   ├── Form_Ana.cs                  # Ana uygulama formu
-│   ├── Form_SinifListesi.cs         # Öğrenci listesi yönetimi
-│   ├── Form_OgrenciDurum.cs         # Öğrenci durum raporu
-│   ├── Form_TurAyarla.cs            # Yeni tur ayarları
-│   └── Carpan_Listesi_Ayarla.cs     # Özel çarpan seçimi
-├── Data/                            # Veritabanı katmanı
-│   └── OgrenciVeriTabani.cs         # Veritabanı işlemleri
-├── Utils/                           # Yardımcı sınıflar
-│   └── YanlislarListesiAyarla.cs    # Yanlış cevap yönetimi
-├── Properties/                      # Proje özellikleri
-│   └── Resources.resx               # Kaynak dosyaları
-├── Resources/                       # Ses ve görsel kaynaklar
-├── Program.cs                       # Uygulama giriş noktası
-└── CarpimTablosuSorucu.csproj      # Proje yapılandırması
-```
-
-#### Kullanılan Teknolojiler
-
-- **Framework:** .NET 6.0
-- **UI:** Windows Forms
-- **Veritabanı:** SQLite (System.Data.SQLite 1.0.118)
-- **Dil:** C# 10.0
-
-#### Veritabanı Şeması
-
-```sql
-CREATE TABLE OGRENCILER (
-    OgrenciNo INTEGER PRIMARY KEY,
-    AdSoyad TEXT NOT NULL,
-    Yanlislar TEXT
-);
-```
-
-Veritabanı dosyası: `%AppData%/OgrenciVeriTabani.db`
-
-## 📖 Kullanım Kılavuzu
-
-### Serbest Tur Başlatma
-
-1. Menüden **Tur > Yeni Tur Başlat** seçin
-2. **Serbest Tur** seçeneğini işaretleyin
-3. Çalışmak istediğiniz çarpan aralığını seçin
-4. **Tamam** butonuna tıklayın
-
-### Öğrenci Bazlı Çalışma
-
-1. **Sınıf > Sınıf Listesi** menüsünden öğrenci ekleyin
-2. **Tur > Yeni Tur Başlat** seçin
-3. **Öğrenci Bazlı** seçeneğini işaretleyin
-4. Öğrenci seçin ve çalışma modunu belirleyin
-5. Tur sonunda yanlışları kaydedin
-
-### Öğrenci Durumu Görüntüleme
-
-1. **Sınıf > Öğrenci Durum** menüsünü açın
-2. Öğrenci seçin ve **Bilgi Getir** butonuna tıklayın
-3. Yanlış yapılan soruları ve eksik çarpanları görüntüleyin
-4. İsterseniz manuel olarak yanlış ekleyin
-
-## 🤝 Katkıda Bulunma
-
-Projeye katkıda bulunmak isterseniz:
-
-1. Projeyi fork edin
-2. Yeni bir branch oluşturun (`git checkout -b feature/yeniOzellik`)
-3. Değişikliklerinizi commit edin (`git commit -am 'Yeni özellik eklendi'`)
-4. Branch'inizi push edin (`git push origin feature/yeniOzellik`)
-5. Pull Request oluşturun
-
-## 📝 Lisans
-
-Bu proje eğitim amaçlı geliştirilmiştir.
-
-## 📧 İletişim
-
-Sorularınız veya önerileriniz için issue açabilirsiniz.
-
----
-
-**Not:** Uygulama Türkçe dilinde geliştirilmiştir ve Türk eğitim sistemine uygun olarak tasarlanmıştır.
+- **Package:** `sinif-carpim-tablosu-oyunu`
+- **Version:** `2.0.0`
+- **Section:** `education`
+- **Maintainer:** `halilsaygin <hllsygn357@hotmail.com>`
+- **Homepage:** `https://github.com/halilsaygin/sinif-carpim-tablosu-oyunu`

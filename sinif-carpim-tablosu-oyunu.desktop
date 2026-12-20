@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Sınıf Çarpım Tablosu Oyunu
+GenericName=Çarpım Tablosu Eğitim Oyunu
+Comment=Pardus ETAP ve masaüstü için öğrenci takipli interaktif çarpım tablosu alıştırma uygulaması
+Exec=/usr/bin/sinif-carpim-tablosu-oyunu
+Icon=sinif-carpim-tablosu-oyunu
+Terminal=false
+Categories=Education;Math;KidsGame;GTK;
+Keywords=çarpım;tablosu;matematik;eğitim;sınıf;pardus;etap;
+StartupWMClass=com.halilsaygin.sinif_carpim_tablosu_oyunu
+StartupNotify=true

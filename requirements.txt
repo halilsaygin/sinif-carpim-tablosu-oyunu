@@ -1,0 +1,4 @@
+# Pardus ETAP / Debian / Ubuntu üzerinde sistem paketleri (python3-gi, gir1.2-gtk-4.0)
+# sanal ortama `python3 -m venv --system-site-packages .venv` ile bağlanır.
+PyGObject>=3.42.0
+pycairo>=1.20.0

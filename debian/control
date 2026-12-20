@@ -1,0 +1,28 @@
+Source: sinif-carpim-tablosu-oyunu
+Section: education
+Priority: optional
+Maintainer: halilsaygin <hllsygn357@hotmail.com>
+Build-Depends: debhelper (>= 11)
+Standards-Version: 4.5.1
+Homepage: https://github.com/halilsaygin/sinif-carpim-tablosu-oyunu
+
+Package: sinif-carpim-tablosu-oyunu
+Version: 2.0.0
+Section: education
+Priority: optional
+Architecture: all
+Maintainer: halilsaygin <hllsygn357@hotmail.com>
+Homepage: https://github.com/halilsaygin/sinif-carpim-tablosu-oyunu
+Depends: python3 (>= 3.9),
+         python3-gi,
+         python3-gi-cairo,
+         gir1.2-gtk-4.0,
+         gir1.2-gstreamer-1.0,
+         libgtk-4-media-gstreamer | pulseaudio-utils | alsa-utils
+Description: Sınıf Çarpım Tablosu Oyunu
+ Öğrencilerin çarpım tablosunda pratik yapmasını ve eksikliklerini gidermesini
+ sağlayan, Pardus ETAP (Etkileşimli Tahta) ve Linux masaüstü uyumlu PyGTK4
+ eğitim uygulaması.
+ .
+ Serbest tur ve öğrenci bazlı takip modları, özel çarpan seçimi, yanlış yapılan
+ soruların analizi ve tekrarı özelliklerini içerir.

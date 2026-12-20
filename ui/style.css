@@ -1,0 +1,284 @@
+/* Sınıf Çarpım Tablosu Oyunu - Pardus ETAP PyGTK4 Stilleri */
+
+window {
+    background-color: #f4f6f9;
+    color: #1e293b;
+}
+
+.menubar-bar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 4px 10px;
+}
+
+.menu-btn {
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px 14px;
+    border-radius: 6px;
+}
+
+.card-panel {
+    background-color: #ffffff;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.keypad-panel {
+    background-color: #ffffff;
+    border: 2px solid #64748b;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.num-btn {
+    font-size: 24px;
+    font-weight: bold;
+    min-width: 52px;
+    min-height: 52px;
+    border-radius: 8px;
+    background-image: none;
+    background-color: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #94a3b8;
+}
+
+.num-btn:hover {
+    background-color: #e2e8f0;
+}
+
+.num-btn:active {
+    background-color: #cbd5e1;
+}
+
+.num-btn-action {
+    font-size: 22px;
+    font-weight: bold;
+    min-width: 52px;
+    min-height: 52px;
+    border-radius: 8px;
+    background-image: none;
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #f87171;
+}
+
+.num-btn-action:hover {
+    background-color: #fecaca;
+}
+
+.question-panel {
+    background-color: #ffffff;
+    border: 2px solid #475569;
+    border-radius: 10px;
+    padding: 14px 18px;
+}
+
+.factor-label {
+    font-size: 56px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.operator-label {
+    font-size: 36px;
+    font-weight: 800;
+    color: #334155;
+}
+
+.answer-entry {
+    font-size: 46px;
+    font-weight: 800;
+    min-width: 120px;
+    min-height: 76px;
+    border: 2px solid #64748b;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+.answer-entry:focus,
+.answer-entry:focus-within {
+    border-color: #2563eb;
+    background-color: #ffffff;
+}
+
+.answer-entry:focus placeholder,
+.answer-entry:focus-within placeholder {
+    opacity: 0;
+    color: transparent;
+}
+
+.btn-kontrol {
+    font-size: 20px;
+    font-weight: bold;
+    min-width: 160px;
+    min-height: 48px;
+    border-radius: 8px;
+    background-image: none;
+    background-color: #e2e8f0;
+    color: #1e293b;
+    border: 1px solid #94a3b8;
+}
+
+.btn-kontrol:hover {
+    background-color: #cbd5e1;
+}
+
+.btn-kontrol:active {
+    background-color: #94a3b8;
+}
+
+.btn-green {
+    font-size: 17px;
+    font-weight: bold;
+    background-image: none;
+    background-color: #bbf7d0;
+    color: #14532d;
+    border: 1px solid #4ade80;
+    border-radius: 8px;
+    padding: 8px 16px;
+}
+
+.btn-green:hover {
+    background-color: #86efac;
+}
+
+.btn-red {
+    font-size: 17px;
+    font-weight: bold;
+    background-image: none;
+    background-color: #fecaca;
+    color: #7f1d1d;
+    border: 1px solid #f87171;
+    border-radius: 8px;
+    padding: 8px 16px;
+}
+
+.btn-red:hover {
+    background-color: #fca5a5;
+}
+
+.btn-cyan {
+    font-size: 17px;
+    font-weight: bold;
+    background-image: none;
+    background-color: #a5f3fc;
+    color: #164e63;
+    border: 1px solid #22d3ee;
+    border-radius: 8px;
+    padding: 8px 16px;
+}
+
+.btn-cyan:hover {
+    background-color: #67e8f9;
+}
+
+.btn-primary {
+    font-size: 15px;
+    font-weight: bold;
+    background-image: none;
+    background-color: #2563eb;
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 6px 14px;
+}
+
+.btn-save-icon {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px;
+    border-radius: 8px;
+    background-image: none;
+    background-color: #ffffff;
+    border: 1px solid #94a3b8;
+}
+
+.btn-save-icon:hover {
+    background-color: #e2e8f0;
+}
+
+.student-mode-label {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1e293b;
+}
+
+.stat-bar {
+    background-color: #ffffff;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    padding: 6px 12px;
+}
+
+.stat-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #1e293b;
+}
+
+.stat-value {
+    font-size: 15px;
+    font-weight: bold;
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 4px;
+    padding: 2px 8px;
+    min-width: 36px;
+}
+
+.feedback-correct {
+    font-size: 24px;
+    font-weight: 800;
+    color: #16a34a;
+}
+
+.feedback-wrong {
+    font-size: 22px;
+    font-weight: 800;
+    color: #dc2626;
+}
+
+.wrong-list-item {
+    font-size: 17px;
+    font-weight: bold;
+    color: #b91c1c;
+    padding: 3px 6px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #0f172a;
+}
+
+.field-label {
+    font-size: 15px;
+    font-weight: bold;
+    color: #1e293b;
+}
+
+.check-option {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.dialog-message {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.table-row-label {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 6px 10px;
+}
+
+.table-header-label {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+    padding: 6px 10px;
+}

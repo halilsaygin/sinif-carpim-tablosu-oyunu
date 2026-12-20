@@ -1,0 +1,9 @@
+main.py usr/share/sinif-carpim-tablosu-oyunu/
+data usr/share/sinif-carpim-tablosu-oyunu/
+ui usr/share/sinif-carpim-tablosu-oyunu/
+utils usr/share/sinif-carpim-tablosu-oyunu/
+Resources usr/share/sinif-carpim-tablosu-oyunu/
+packaging/sinif-carpim-tablosu-oyunu usr/bin/
+sinif-carpim-tablosu-oyunu.desktop usr/share/applications/
+Resources/icon_app.png usr/share/icons/hicolor/128x128/apps/sinif-carpim-tablosu-oyunu.png
+Resources/icon_app.png usr/share/pixmaps/sinif-carpim-tablosu-oyunu.png
